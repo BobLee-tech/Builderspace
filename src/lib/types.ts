@@ -4,7 +4,7 @@ import type { CardView } from "./members";
 import type { NotifyPrefs } from "./notify";
 
 export type EventKind =
-  "workshop" | "build_night" | "demo_night" | "online" | "other";
+  "workshop" | "build_night" | "demo_night" | "meetup" | "online" | "other";
 
 export type ProjectStatus = "recruiting" | "building" | "demoed" | "paused";
 
@@ -305,6 +305,7 @@ export const EVENT_KIND_LABEL: Record<EventKind, Bi> = {
   workshop: { zh: "工作坊", en: "Workshop" },
   build_night: { zh: "Build Night", en: "Build Night" },
   demo_night: { zh: "Demo Night", en: "Demo Night" },
+  meetup: { zh: "交流会", en: "Meetup" },
   online: { zh: "线上", en: "Online" },
   other: { zh: "其他", en: "Other" },
 };

@@ -28,6 +28,7 @@ import { getEventResults } from "@/lib/event-results";
 import { JsonLd } from "@/components/json-ld";
 import { bi, biText, breadcrumbLd, eventLd, pageMeta } from "@/lib/seo";
 import {
+  dateStamp,
   formatDate,
   formatShortDate,
   formatTime,
@@ -327,28 +328,15 @@ async function EventDetail({ slug }: { slug: string }) {
               </div>
               {open && (
                 <>
-                  <SeatStatus event={event} signups={signups} />
+                  <TicketStub event={event} page={page} signups={signups} />
                   <SignupForm
                     slug={event.slug}
                     capacity={event.capacity}
                     seatQuotas={event.seatQuotas}
                     signups={signups}
                     asksGithub={page?.asksGithub ?? false}
+                    asksCoding={!page?.skipsCoding}
                   />
-                  <ol className="evp-next">
-                    <li>
-                      <span className="mono">01</span>
-                      <T zh="30 秒填完" en="30 s to fill in" />
-                    </li>
-                    <li>
-                      <span className="mono">02</span>
-                      <T zh="截止后拉你进群" en="We add you to the group" />
-                    </li>
-                    <li>
-                      <span className="mono">03</span>
-                      <T zh="带电脑来签到" en="Bring a laptop, check in" />
-                    </li>
-                  </ol>
                   <SignupFocus />
                 </>
               )}
@@ -625,28 +613,62 @@ function Tools({ tools }: { tools: EventTool[] }) {
   );
 }
 
-/** Head-count, seats per group and the deadline, above the form. */
-function SeatStatus({
+/**
+ * The top of the sign-up card, drawn as a ticket stub: the date large, when,
+ * where and what it costs, then the head-count and the deadline. A torn edge
+ * separates it from the form.
+ */
+function TicketStub({
   event,
+  page,
   signups,
 }: {
   event: SiteEvent;
+  page: EventPage | null;
   signups: EventSignups;
 }) {
   const { capacity: cap, confirmed, left, groups } = shownSeats(event, signups);
   const closes = event.registrationClosesAt!;
+  const stamp = dateStamp(event.startsAt);
+  // A bare "0 signed up" with no limit says nothing; show it once it means something.
+  const showCount = cap !== null || confirmed >= 10;
   return (
-    <div className="evp-status">
-      <p className="evp-count">
-        <span className="mono mute">
-          <T zh="已报名" en="Signed up" />
-        </span>
-        <b>
-          {confirmed}
-          {cap !== null && <span className="mute"> / {cap}</span>}
-        </b>
-      </p>
-      {cap !== null && (
+    <div className="evp-stub">
+      <div className="evp-stub-main">
+        <p className="evp-stub-date">
+          <span className="mono mute">
+            <T {...stamp.month} /> · <T {...stamp.weekday} />
+          </span>
+          <b>{stamp.day}</b>
+        </p>
+        <dl className="evp-stub-kv">
+          <div>
+            <dt className="mono mute">
+              <T zh="时间" en="Time" />
+            </dt>
+            <dd>{formatTimeRange(event.startsAt, event.endsAt)}</dd>
+          </div>
+          <div>
+            <dt className="mono mute">
+              <T zh="地点" en="Place" />
+            </dt>
+            <dd>
+              <T {...eventWhere(event)} />
+            </dd>
+          </div>
+          {page?.cost && (
+            <div>
+              <dt className="mono mute">
+                <T zh="费用" en="Cost" />
+              </dt>
+              <dd>
+                <T {...page.cost} />
+              </dd>
+            </div>
+          )}
+        </dl>
+      </div>
+      {showCount && cap !== null && (
         <div
           className="evp-meter"
           role="img"
@@ -655,7 +677,16 @@ function SeatStatus({
           <i style={{ width: `${Math.min(confirmed / cap, 1) * 100}%` }} />
         </div>
       )}
-      <p className="evp-left mono mute">
+      <p className="evp-stub-foot mono mute">
+        {showCount && (
+          <span>
+            <T zh="已报名" en="Signed up" />{" "}
+            <b>
+              {confirmed}
+              {cap !== null && ` / ${cap}`}
+            </b>
+          </span>
+        )}
         {groups.map(([g, n]) => (
           <span key={g}>
             <T {...SEAT_GROUP_LABEL[g]} />{" "}
@@ -683,11 +714,12 @@ function SeatStatus({
         )}
         <span>
           <T
-            zh={`${formatDate(closes)} ${formatTime(closes)} 截止`}
+            zh={`${formatDate(closes)} ${formatTime(closes)} 截止报名`}
             en={`Closes ${formatDate(closes)} ${formatTime(closes)}`}
           />
         </span>
       </p>
+      <i className="evp-tear" aria-hidden />
     </div>
   );
 }

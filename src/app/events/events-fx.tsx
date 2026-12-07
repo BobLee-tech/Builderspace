@@ -156,6 +156,7 @@ const INITIALS: Record<EventKind, string> = {
   workshop: "WS",
   build_night: "BN",
   demo_night: "DN",
+  meetup: "MU",
   online: "ON",
   other: "BS",
 };
@@ -163,6 +164,7 @@ const COVER: Record<EventKind, number> = {
   workshop: 2,
   build_night: 0,
   demo_night: 5,
+  meetup: 3,
   online: 4,
   other: 1,
 };

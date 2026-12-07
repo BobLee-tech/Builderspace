@@ -67,6 +67,21 @@ export const sampleEvents: SiteEvent[] = [
     dateTbc: false,
   },
   {
+    slug: "neurips-lunch",
+    title: "NeurIPS 午餐会：创业者 × 研究者",
+    kind: "meetup",
+    startsAt: "2026-12-09T12:00:00+11:00",
+    endsAt: "2026-12-09T13:30:00+11:00",
+    location: "UNSW MCIC",
+    summary:
+      "NeurIPS 周边午间交流会：创业团队路演，连接创业者、投资人、业界与顶尖学者。",
+    signupUrl: null,
+    capacity: null,
+    registrationClosesAt: "2026-12-09T09:00:00+11:00",
+    seatQuotas: null,
+    dateTbc: false,
+  },
+  {
     slug: "the-collectors",
     title: "一起造机器人",
     kind: "workshop",

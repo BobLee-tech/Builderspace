@@ -598,10 +598,11 @@
 
 /* ---------- right: the sign-up card ---------- */
 .evp-panel {
+  --card-pad: 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 24px;
+  padding: var(--card-pad);
 }
 .evp-panel.ping {
   animation: evpPing 1.2s var(--ease-out);
@@ -634,33 +635,84 @@
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.evp-status {
+/* The ticket stub over the form: the date large, the facts in a column,
+   the head-count under a hairline, then a torn edge with two notches. */
+.evp-stub {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
+  gap: 16px;
+  padding-bottom: 24px;
 }
-.evp-count {
+/* A faint print of halftone dots behind the stub, strongest at the date. */
+.evp-stub::before {
+  content: "";
+  position: absolute;
+  inset: -8px calc(-1 * var(--card-pad, 24px)) 0;
+  background: var(--mat-halftone) 0 0 / 5px 5px;
+  -webkit-mask: radial-gradient(70% 90% at 12% 55%, #000, transparent);
+  mask: radial-gradient(70% 90% at 12% 55%, #000, transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.evp-stub > * {
+  position: relative;
+}
+.evp-stub > .evp-tear {
+  position: absolute;
+}
+.evp-stub-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 18px 28px;
+}
+.evp-stub-date {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
   margin: 0;
 }
-.evp-count b {
+.evp-stub-date .mono {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+}
+.evp-stub-date b {
   font-family: var(--f-display);
   font-weight: 700;
-  font-size: 28px;
-  letter-spacing: -0.03em;
+  font-size: 76px;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  color: var(--paper);
 }
-.evp-count b span {
-  font-family: var(--f-body);
+.evp-stub-kv {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-left: 1px solid var(--line);
+}
+.evp-stub-kv > div {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0 6px 18px;
+}
+.evp-stub-kv > div + div {
+  border-top: 1px solid var(--line);
+}
+.evp-stub-kv dt {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+/* Wraps rather than cuts: the time and place are what the stub is for. */
+.evp-stub-kv dd {
+  margin: 0;
   font-size: var(--fs-sm);
-  font-weight: 400;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
-.evp-left {
+.evp-stub-foot {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -668,9 +720,44 @@
   font-size: var(--fs-xs);
   letter-spacing: 0.02em;
 }
-.evp-left b {
+.evp-stub-foot b {
   font-weight: 500;
   color: var(--paper);
+}
+/* The tear runs edge to edge (past the card's padding); the notches are
+   half-discs of the page colour biting into the card's sides. */
+.evp-tear {
+  position: absolute;
+  right: calc(-1 * var(--card-pad, 24px));
+  bottom: 0;
+  left: calc(-1 * var(--card-pad, 24px));
+  height: 1px;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0 6px,
+      transparent 6px 12px
+    )
+    22px 0 / calc(100% - 44px) 1px no-repeat;
+}
+.evp-tear::before,
+.evp-tear::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 15px;
+  height: 28px;
+  border: 1px solid var(--line-2);
+  background: var(--ink);
+}
+.evp-tear::before {
+  left: -1px;
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+}
+.evp-tear::after {
+  right: -1px;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
 }
 
 /* The form sits flat in the card. */
@@ -710,26 +797,6 @@
 }
 .evp-done .d-cta {
   margin-top: 4px;
-}
-.evp-next {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-  font-size: 12px;
-  color: var(--mute);
-}
-.evp-next li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.evp-next .mono {
-  font-size: var(--fs-xs);
-  color: var(--paper);
 }
 .evp-msg {
   margin: 0;
@@ -988,7 +1055,14 @@
     font-size: var(--fs-md);
   }
   .evp-panel {
-    padding: 20px;
+    --card-pad: 20px;
+  }
+  /* A two-digit day leaves the time and place room on a phone. */
+  .evp-stub-main {
+    column-gap: 20px;
+  }
+  .evp-stub-date b {
+    font-size: 60px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1640,6 +1714,40 @@
   flex-direction: column;
   align-items: flex-start;
 }
+/* The hosts: one guest-style card each, the figures set large. */
+.evx-hosts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Narrow: the figures two by two (wide screens put them in one row). */
+.evx-lines.figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+.evx-lines.figs li {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 2px;
+}
+.evx-lines.figs li:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+}
+.evx-lines.figs .mono {
+  grid-row: auto;
+  padding: 0 0 6px;
+  font-family: var(--f-display);
+  /* Shrinks on the narrowest phones so "~$290M" stays in its column. */
+  font-size: min(26px, 7.6cqw);
+  line-height: 1;
+  white-space: nowrap;
+  height: 1em;
+  box-sizing: content-box;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
 
 @container (max-width: 560px) {
   .evx-part,
@@ -1737,6 +1845,9 @@
   .evx-guest .evx-lines li:first-child {
     padding-left: 0;
     border-left: 0;
+  }
+  .evx-lines.figs .mono {
+    font-size: 30px;
   }
   /* The five words in one row. */
   .evx-terms {

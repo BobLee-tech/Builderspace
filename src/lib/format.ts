@@ -32,12 +32,22 @@ const monthNameFmt = new Intl.DateTimeFormat("en-AU", {
   month: "short",
 });
 
-/** Parts of a date stamp: 21 · 10月 / Oct */
+const weekdayFmt = new Intl.DateTimeFormat("en-AU", {
+  timeZone: TZ,
+  weekday: "short",
+});
+const weekdayZhFmt = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: TZ,
+  weekday: "short",
+});
+
+/** Parts of a date stamp: 21 · 10月 / Oct · 周三 / Wed */
 export function dateStamp(iso: string) {
   const d = new Date(iso);
   return {
     day: dayFmt.format(d),
     month: { zh: `${monthFmt.format(d)}月`, en: monthNameFmt.format(d) },
+    weekday: { zh: weekdayZhFmt.format(d), en: weekdayFmt.format(d) },
   };
 }
 
