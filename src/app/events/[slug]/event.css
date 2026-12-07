@@ -705,13 +705,12 @@
   font-size: var(--fs-xs);
   letter-spacing: 0.04em;
 }
+/* Wraps rather than cuts: the time and place are what the stub is for. */
 .evp-stub-kv dd {
   margin: 0;
-  overflow: hidden;
   font-size: var(--fs-sm);
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .evp-stub-foot {
   display: flex;
@@ -1057,6 +1056,13 @@
   }
   .evp-panel {
     --card-pad: 20px;
+  }
+  /* A two-digit day leaves the time and place room on a phone. */
+  .evp-stub-main {
+    column-gap: 20px;
+  }
+  .evp-stub-date b {
+    font-size: 60px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
