@@ -307,12 +307,6 @@ export function SignupForm({
         )}{" "}
         <Arr />
       </button>
-      <p className="mute evp-note">
-        <T
-          zh="信息只用于这场活动的签到、登记和联系，可随时要求删除。不收学生证。"
-          en="Used only for check-in, event records and contacting you about this event; deleted on request. We never ask for your student card."
-        />
-      </p>
     </form>
   );
 }

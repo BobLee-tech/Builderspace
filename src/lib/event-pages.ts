@@ -200,8 +200,6 @@ export type EventPage = {
   asksGithub: boolean;
   /** Leave the coding question off the sign-up form (a talk or a lunch). */
   skipsCoding?: boolean;
-  /** The three lines under the form; fill in, group chat, laptop by default. */
-  signupSteps?: [Bi, Bi, Bi];
   /**
    * Seat groups that can sign up but aren't advertised: their seats sit on
    * top of the rest, and the head-counts on the site leave them out.
@@ -1140,11 +1138,6 @@ const neuripsLunch: EventPage = {
   ],
   asksGithub: false,
   skipsCoding: true,
-  signupSteps: [
-    { zh: "30 秒填完", en: "30 s to fill in" },
-    { zh: "微信确认地点", en: "We confirm the room on WeChat" },
-    { zh: "中午来吃饭", en: "Come by for lunch" },
-  ],
 };
 
 const PAGES: Record<string, EventPage> = {
