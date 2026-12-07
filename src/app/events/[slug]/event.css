@@ -1640,6 +1640,39 @@
   flex-direction: column;
   align-items: flex-start;
 }
+/* The hosts: one guest-style card each, the figures set large. */
+.evx-hosts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* Narrow: the figures two by two (wide screens put them in one row). */
+.evx-lines.figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+.evx-lines.figs li {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 2px;
+}
+.evx-lines.figs li:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+}
+.evx-lines.figs .mono {
+  grid-row: auto;
+  padding: 0 0 6px;
+  font-family: var(--f-display);
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+  height: 1em;
+  box-sizing: content-box;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
 
 @container (max-width: 560px) {
   .evx-part,
@@ -1737,6 +1770,9 @@
   .evx-guest .evx-lines li:first-child {
     padding-left: 0;
     border-left: 0;
+  }
+  .evx-lines.figs .mono {
+    font-size: 30px;
   }
   /* The five words in one row. */
   .evx-terms {

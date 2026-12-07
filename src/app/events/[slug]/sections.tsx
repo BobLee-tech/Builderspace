@@ -1,6 +1,11 @@
 import { Arr } from "@/components/fx/arr";
 import { T } from "@/components/t";
-import type { EventLine, EventPerson, EventSection } from "@/lib/event-pages";
+import type {
+  EventHost,
+  EventLine,
+  EventPerson,
+  EventSection,
+} from "@/lib/event-pages";
 import { EVENT_ICONS as ICONS } from "../event-parts";
 import { CollectorDiagram } from "./collector-diagram";
 
@@ -106,10 +111,12 @@ function Section({ s }: { s: EventSection }) {
             ))}
           </ol>
           <p className="evx-legend mute">
-            <span>
-              <i className="sw hands" aria-hidden />
-              <T zh="动手时间" en="Hands-on" />
-            </span>
+            {s.steps.some((st) => st.hands) && (
+              <span>
+                <i className="sw hands" aria-hidden />
+                <T zh="动手时间" en="Hands-on" />
+              </span>
+            )}
             {s.note && (
               <span>
                 <T {...s.note} />
@@ -237,26 +244,39 @@ function Section({ s }: { s: EventSection }) {
         </div>
       );
     case "guest":
+      return <Host host={s} />;
+    case "hosts":
       return (
-        <div className="evx-guest">
-          <div className="evx-guest-who">
-            <Person who={s.who} big />
-            {s.link && (
-              <a
-                href={s.link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="btn ghost"
-                style={{ "--h": "38px" } as React.CSSProperties}
-              >
-                <T {...s.link.label} /> <Arr diag />
-              </a>
-            )}
-          </div>
-          <Lines items={s.items} />
+        <div className="evx-hosts">
+          {s.hosts.map((h) => (
+            <Host key={h.who.name} host={h} figures />
+          ))}
         </div>
       );
   }
+}
+
+/** A guest or a host: who, a link on the left; their record on the right. */
+function Host({ host, figures }: { host: EventHost; figures?: boolean }) {
+  const away = /^https?:/.test(host.link?.href ?? "");
+  return (
+    <div className="evx-guest">
+      <div className="evx-guest-who">
+        <Person who={host.who} big />
+        {host.link && (
+          <a
+            href={host.link.href}
+            {...(away ? { target: "_blank", rel: "noreferrer" } : {})}
+            className="btn ghost"
+            style={{ "--h": "38px" } as React.CSSProperties}
+          >
+            <T {...host.link.label} /> <Arr diag={away} />
+          </a>
+        )}
+      </div>
+      <Lines items={host.items} figures={figures} />
+    </div>
+  );
 }
 
 function Person({ who, big }: { who: EventPerson; big?: boolean }) {
@@ -275,9 +295,16 @@ function Person({ who, big }: { who: EventPerson; big?: boolean }) {
   );
 }
 
-function Lines({ items }: { items: EventLine[] }) {
+function Lines({
+  items,
+  figures,
+}: {
+  items: EventLine[];
+  /** Marks set as big figures over the line, not beside it. */
+  figures?: boolean;
+}) {
   return (
-    <ul className="evx-lines">
+    <ul className={figures ? "evx-lines figs" : "evx-lines"}>
       {items.map((it, i) => (
         <li key={it.title.en}>
           <span className="mono mute">

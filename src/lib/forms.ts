@@ -241,8 +241,12 @@ export const registrationSchema = z
     slug: z.string().regex(/^[a-z0-9-]+$/),
     fullName: text(40),
     wechat: text(60),
+    // Asked unless the event page leaves it off (skipsCoding); not a field.
+    asksCoding: z.boolean(),
+    codingLevel: z
+      .enum(CODING_LEVELS, { error: "请选一项|Pick one" })
+      .nullable(),
     // "yes" is a UNSW student; otherwise the group they picked.
-    codingLevel: z.enum(CODING_LEVELS, { error: "请选一项|Pick one" }),
     unswStudent: z.enum(["yes", "no"], { error: "请选一项|Pick one" }),
     otherGroup: z
       .enum(["usyd", "other_school", "external"])
@@ -261,6 +265,8 @@ export const registrationSchema = z
   .superRefine((r, ctx) => {
     const need = (path: string, message: string) =>
       ctx.addIssue({ code: "custom", path: [path], message });
+    if (r.asksCoding && !r.codingLevel)
+      need("codingLevel", "请选一项|Pick one");
     if (r.unswStudent === "yes") {
       if (!r.zid) need("zid", "必填|Required");
       else if (!/^z\d{7}$/.test(r.zid))
@@ -273,21 +279,36 @@ export const registrationSchema = z
       need("occupation", "填一下职业|What do you do?");
     }
   })
-  .transform(({ unswStudent, otherGroup, zid, school, occupation, ...r }) => {
-    const seatGroup = unswStudent === "yes" ? "unsw" : otherGroup!;
-    // Only what belongs to the chosen group is kept.
-    return {
-      ...r,
-      seatGroup,
-      zid: seatGroup === "unsw" ? zid : null,
-      school: seatGroup === "other_school" ? school : null,
-      occupation: seatGroup === "external" ? occupation : null,
-    };
-  });
+  .transform(
+    ({
+      asksCoding,
+      unswStudent,
+      otherGroup,
+      zid,
+      school,
+      occupation,
+      ...r
+    }) => {
+      const seatGroup = unswStudent === "yes" ? "unsw" : otherGroup!;
+      // Only what belongs to the chosen group is kept.
+      return {
+        ...r,
+        codingLevel: asksCoding ? r.codingLevel : null,
+        seatGroup,
+        zid: seatGroup === "unsw" ? zid : null,
+        school: seatGroup === "other_school" ? school : null,
+        occupation: seatGroup === "external" ? occupation : null,
+      };
+    },
+  );
 export type RegistrationInput = z.infer<typeof registrationSchema>;
 
-export function parseRegistrationForm(form: FormData) {
+export function parseRegistrationForm(
+  form: FormData,
+  { asksCoding = true }: { asksCoding?: boolean } = {},
+) {
   return registrationSchema.safeParse({
+    asksCoding,
     slug: form.get("slug") ?? "",
     fullName: form.get("fullName") ?? "",
     wechat: form.get("wechat") ?? "",

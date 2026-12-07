@@ -334,20 +334,15 @@ async function EventDetail({ slug }: { slug: string }) {
                     seatQuotas={event.seatQuotas}
                     signups={signups}
                     asksGithub={page?.asksGithub ?? false}
+                    asksCoding={!page?.skipsCoding}
                   />
                   <ol className="evp-next">
-                    <li>
-                      <span className="mono">01</span>
-                      <T zh="30 秒填完" en="30 s to fill in" />
-                    </li>
-                    <li>
-                      <span className="mono">02</span>
-                      <T zh="截止后拉你进群" en="We add you to the group" />
-                    </li>
-                    <li>
-                      <span className="mono">03</span>
-                      <T zh="带电脑来签到" en="Bring a laptop, check in" />
-                    </li>
+                    {(page?.signupSteps ?? SIGNUP_STEPS).map((st, i) => (
+                      <li key={st.en}>
+                        <span className="mono">0{i + 1}</span>
+                        <T {...st} />
+                      </li>
+                    ))}
                   </ol>
                   <SignupFocus />
                 </>
@@ -530,6 +525,13 @@ async function EventDetail({ slug }: { slug: string }) {
     </section>
   );
 }
+
+/** The lines under the sign-up form, unless the page has its own. */
+const SIGNUP_STEPS = [
+  { zh: "30 秒填完", en: "30 s to fill in" },
+  { zh: "截止后拉你进群", en: "We add you to the group" },
+  { zh: "带电脑来签到", en: "Bring a laptop, check in" },
+];
 
 /** Sign-up on another site: the poster, a line on what that site holds, the button. */
 function ElsewhereSignup({

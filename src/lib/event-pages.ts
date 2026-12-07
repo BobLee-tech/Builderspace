@@ -113,13 +113,17 @@ export type EventSection =
       help: { icon: EventIcon; title: Bi; sub: Bi; tbc?: boolean }[];
     }
   /** The guest and their record. */
-  | {
-      kind: "guest";
-      heading: Bi;
-      who: EventPerson;
-      items: EventLine[];
-      link?: { href: string; label: Bi };
-    };
+  | ({ kind: "guest"; heading: Bi } & EventHost)
+  /** The hosts, one card each, their record as big figures. */
+  | { kind: "hosts"; heading: Bi; hosts: EventHost[] };
+
+/** Someone with a record: the guest, or one of the hosts. */
+export type EventHost = {
+  who: EventPerson;
+  items: EventLine[];
+  /** Another site opens in a new tab; a path on this site doesn't. */
+  link?: { href: string; label: Bi };
+};
 
 /**
  * The day's live demo, replayed above the promises: the starter's tasks, each
@@ -194,6 +198,10 @@ export type EventPage = {
   tools?: EventTool[];
   /** Ask for a GitHub username on sign-up (a build-along workshop). */
   asksGithub: boolean;
+  /** Leave the coding question off the sign-up form (a talk or a lunch). */
+  skipsCoding?: boolean;
+  /** The three lines under the form; fill in, group chat, laptop by default. */
+  signupSteps?: [Bi, Bi, Bi];
   /**
    * Seat groups that can sign up but aren't advertised: their seats sit on
    * top of the rest, and the head-counts on the site leave them out.
@@ -949,11 +957,202 @@ const theCollectors: EventPage = {
   asksGithub: false,
 };
 
+// Wed 9 Dec, a NeurIPS side event with UNSW Founders: a few startup pitches,
+// then lunch and open networking. Sign-up here; the room is tentative.
+const neuripsLunch: EventPage = {
+  display: "NeurIPS Lunch: Founders × Researchers",
+  featured: true,
+  summaryEn:
+    "A NeurIPS side event: startup pitches over lunch, connecting founders, investors, industry and leading researchers.",
+  cost: { zh: "免费午餐", en: "Free lunch" },
+  free: true,
+  costNote: { zh: "还有软饮", en: "Soft drinks too" },
+  whereNote: {
+    zh: "Kensington 校区 · 暂定，最终地点以本页为准",
+    en: "Kensington campus · tentative; this page has the final room",
+  },
+  facts: [
+    {
+      icon: "clock",
+      label: { zh: "时长", en: "Length" },
+      value: { zh: "90 分钟", en: "90 minutes" },
+      note: { zh: "午饭时间，来去自由", en: "Over lunch; drop in or out" },
+    },
+  ],
+  highlights: [{ zh: "与 UNSW Founders 合办", en: "With UNSW Founders" }],
+  hosts: {
+    zh: "主办 UNSW Founders × BuilderSpace（UNSW 创客社）",
+    en: "Hosted by UNSW Founders and BuilderSpace (UNSW)",
+  },
+  pointsHeading: { zh: "当天会有", en: "On the day" },
+  points: [
+    {
+      icon: "play",
+      title: { zh: "创业路演", en: "Startup pitches" },
+      sub: {
+        zh: "创业团队现场介绍在做的产品",
+        en: "Teams present what they're building",
+      },
+    },
+    {
+      icon: "people",
+      title: { zh: "自由交流", en: "Open networking" },
+      sub: {
+        zh: "遇见研究方向相近的人，聊出合作",
+        en: "Meet people in your field, find collaborators",
+      },
+    },
+    {
+      icon: "snack",
+      title: { zh: "午餐软饮", en: "Lunch and drinks" },
+      sub: { zh: "免费提供，边吃边聊", en: "On us, while you talk" },
+    },
+  ],
+  sections: [
+    {
+      kind: "flow",
+      heading: { zh: "流程", en: "Flow" },
+      note: { zh: "大致安排，以现场为准", en: "Rough timing" },
+      start: "12:00",
+      steps: [
+        { label: { zh: "创业路演", en: "Pitches" }, minutes: 45 },
+        {
+          label: { zh: "边吃边聊", en: "Lunch and talk" },
+          minutes: 45,
+          rest: true,
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      heading: { zh: "欢迎来逛", en: "Who it's for" },
+      cols: 4,
+      items: [
+        {
+          label: "Investors",
+          title: { zh: "投资人", en: "Investors" },
+          sub: { zh: "看看早期团队", en: "Meet early teams" },
+        },
+        {
+          label: "Industry",
+          title: { zh: "业界伙伴", en: "Industry" },
+          sub: { zh: "找合作，也找人", en: "Find partners and people" },
+        },
+        {
+          label: "Research",
+          title: { zh: "顶尖学者", en: "Leading researchers" },
+          sub: { zh: "聊聊研究怎么落地", en: "Take research to market" },
+        },
+        {
+          label: "NeurIPS",
+          title: { zh: "NeurIPS 参会者", en: "NeurIPS attendees" },
+          sub: { zh: "会场之外，来 UNSW 坐坐", en: "A break from the venue" },
+        },
+      ],
+    },
+    {
+      kind: "hosts",
+      heading: { zh: "两家主办", en: "The hosts" },
+      hosts: [
+        {
+          who: {
+            initial: "F",
+            name: "UNSW Founders",
+            role: {
+              zh: "UNSW 创业孵化器",
+              en: "UNSW's startup incubator",
+            },
+          },
+          items: [
+            {
+              mark: "#1",
+              title: { zh: "全澳第一孵化器", en: "Australia's top incubator" },
+              sub: { zh: "2024 Startup Muster", en: "Startup Muster 2024" },
+            },
+            {
+              mark: "132+",
+              title: { zh: "加速器毕业团队", en: "Accelerator graduates" },
+              sub: { zh: "2017 年以来", en: "Since 2017" },
+            },
+            {
+              mark: "~$290M",
+              title: { zh: "毕业后融资", en: "Raised after the program" },
+              sub: { zh: "另有 3 次退出", en: "Plus 3 exits" },
+            },
+            {
+              mark: "150+",
+              title: { zh: "天使投资人", en: "Angel investors" },
+              sub: { zh: "还有 500+ 业界导师", en: "And 500+ mentors" },
+            },
+          ],
+          link: {
+            href: "https://unswfounders.com/",
+            label: { zh: "看 UNSW Founders", en: "See UNSW Founders" },
+          },
+        },
+        {
+          who: {
+            initial: "B",
+            name: "BuilderSpace",
+            role: {
+              zh: "UNSW 中英双语创客社",
+              en: "Bilingual builders club at UNSW",
+            },
+          },
+          items: [
+            {
+              mark: "200+",
+              title: { zh: "成员", en: "Members" },
+              sub: {
+                zh: "从 UNSW 起步，中英双语",
+                en: "Started at UNSW, bilingual",
+              },
+            },
+            {
+              mark: "3",
+              title: { zh: "本学期 AI 工作坊", en: "AI workshops this term" },
+              sub: {
+                zh: "建站 · AI 复习 · Codex",
+                en: "Websites, study, Codex live",
+              },
+            },
+            {
+              mark: "USYD",
+              title: { zh: "跨校联办", en: "Across campuses" },
+              sub: { zh: "与悉大 ViberSpace", en: "With ViberSpace" },
+            },
+            {
+              mark: "Live",
+              title: { zh: "成员项目广场", en: "Members' projects" },
+              sub: {
+                zh: "接入 GitHub 实时数据",
+                en: "Each with live GitHub stats",
+              },
+            },
+          ],
+          link: {
+            href: "/projects",
+            label: { zh: "看成员项目", en: "See the projects" },
+          },
+        },
+      ],
+    },
+  ],
+  asksGithub: false,
+  skipsCoding: true,
+  signupSteps: [
+    { zh: "30 秒填完", en: "30 s to fill in" },
+    { zh: "微信确认地点", en: "We confirm the room on WeChat" },
+    { zh: "中午来吃饭", en: "Come by for lunch" },
+  ],
+};
+
 const PAGES: Record<string, EventPage> = {
   "put-yourself-online": putYourselfOnline,
   "ai-study-career-talk": aiStudyCareerTalk,
   "beyond-chatgpt": beyondChatgpt,
   "the-collectors": theCollectors,
+  "neurips-lunch": neuripsLunch,
 };
 
 export function getEventPage(slug: string): EventPage | null {

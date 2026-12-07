@@ -25,6 +25,7 @@ export function SignupForm({
   seatQuotas,
   signups,
   asksGithub,
+  asksCoding,
 }: {
   slug: string;
   capacity: number | null;
@@ -32,6 +33,7 @@ export function SignupForm({
   seatQuotas: Partial<Record<SeatGroup, number>> | null;
   signups: EventSignups;
   asksGithub: boolean;
+  asksCoding: boolean;
 }) {
   const [state, action, pending] = useActionState<RegistrationState, FormData>(
     registerForEvent,
@@ -109,10 +111,18 @@ export function SignupForm({
               en="When someone cancels, the earliest person on the waitlist gets the seat and we'll message you on WeChat."
             />
           ) : (
-            <T
-              zh="截止后我们会用微信拉你进参与者群。来之前记得注册好 GitHub。"
-              en="After sign-up closes we'll add you to the group chat on WeChat. Set up GitHub before you come."
-            />
+            <>
+              <T
+                zh="截止后我们会用微信拉你进参与者群。"
+                en="After sign-up closes we'll add you to the group chat on WeChat."
+              />
+              {asksGithub && (
+                <T
+                  zh="来之前记得注册好 GitHub。"
+                  en=" Set up GitHub before you come."
+                />
+              )}
+            </>
           )}
         </p>
         <div className="d-cta">
@@ -163,14 +173,16 @@ export function SignupForm({
         />
       </div>
 
-      <Choice
-        name="codingLevel"
-        legend={<T zh="有编程基础吗？" en="Have you coded before?" />}
-        value={coding}
-        onPick={setCoding}
-        options={CODING_LEVELS.map((l) => [l, CODING_LEVEL_LABEL[l], false])}
-        error={err.codingLevel}
-      />
+      {asksCoding && (
+        <Choice
+          name="codingLevel"
+          legend={<T zh="有编程基础吗？" en="Have you coded before?" />}
+          value={coding}
+          onPick={setCoding}
+          options={CODING_LEVELS.map((l) => [l, CODING_LEVEL_LABEL[l], false])}
+          error={err.codingLevel}
+        />
+      )}
 
       <Choice
         name="unswStudent"

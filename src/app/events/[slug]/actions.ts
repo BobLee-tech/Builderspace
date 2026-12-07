@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { getEvent } from "@/lib/data";
+import { getEventPage } from "@/lib/event-pages";
 import { submitFailed } from "@/lib/form-actions";
 import {
   fieldErrors,
@@ -37,7 +38,10 @@ export async function registerForEvent(
     };
   }
 
-  const parsed = parseRegistrationForm(form);
+  const page = getEventPage(String(form.get("slug") ?? ""));
+  const parsed = parseRegistrationForm(form, {
+    asksCoding: !page?.skipsCoding,
+  });
   if (!parsed.success) {
     return {
       status: "error",

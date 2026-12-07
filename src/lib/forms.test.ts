@@ -481,6 +481,17 @@ describe("parseRegistrationForm", () => {
     ).toBe(false);
   });
 
+  it("leaves the coding level out when the event doesn't ask", () => {
+    const without = form(validSignup.filter(([k]) => k !== "codingLevel"));
+    const result = parseRegistrationForm(without, { asksCoding: false });
+    expect(result.success).toBe(true);
+    expect(result.data?.codingLevel).toBeNull();
+    expect(
+      parseRegistrationForm(form(validSignup), { asksCoding: false }).data
+        ?.codingLevel,
+    ).toBeNull();
+  });
+
   it("reduces a GitHub link or @name to the username", () => {
     for (const input of [
       "https://github.com/octo-cat/",

@@ -1821,6 +1821,7 @@ html.fx .top {
 .ev-list[data-f="workshop"] .ev[data-kind="workshop"],
 .ev-list[data-f="build_night"] .ev[data-kind="build_night"],
 .ev-list[data-f="demo_night"] .ev[data-kind="demo_night"],
+.ev-list[data-f="meetup"] .ev[data-kind="meetup"],
 .ev-list[data-f="online"] .ev[data-kind="online"],
 .ev-list[data-f="other"] .ev[data-kind="other"] {
   display: grid;
@@ -4142,6 +4143,7 @@ a.d-repo-name:hover {
   .ev-list[data-f="workshop"] .ev[data-kind="workshop"],
   .ev-list[data-f="build_night"] .ev[data-kind="build_night"],
   .ev-list[data-f="demo_night"] .ev[data-kind="demo_night"],
+  .ev-list[data-f="meetup"] .ev[data-kind="meetup"],
   .ev-list[data-f="online"] .ev[data-kind="online"],
   .ev-list[data-f="other"] .ev[data-kind="other"] {
     display: grid;
