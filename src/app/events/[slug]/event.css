@@ -1733,7 +1733,8 @@
   grid-row: auto;
   padding: 0 0 6px;
   font-family: var(--f-display);
-  font-size: 26px;
+  /* Shrinks on the narrowest phones so "~$290M" stays in its column. */
+  font-size: min(26px, 7.6cqw);
   line-height: 1;
   white-space: nowrap;
   height: 1em;
