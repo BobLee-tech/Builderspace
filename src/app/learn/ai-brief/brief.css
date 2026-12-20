@@ -1,0 +1,619 @@
+/* One issue of the AI brief. The page frame, panels and linked titles are in
+   ../learn.css. Only the mascots are in colour. */
+
+.br {
+  --toc: 54px;
+}
+.br code {
+  font-family: var(--f-mono);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.br code.long {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- masthead ---------- */
+.br .page-title {
+  font-size: clamp(62px, 7.5vw, 108px);
+  line-height: 1.04;
+}
+.br .page-head {
+  margin-bottom: 0;
+}
+.br-mast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  padding-block: 32px 28px;
+}
+.br-when {
+  font-size: 15px;
+  color: var(--mute);
+}
+.br-theme {
+  max-width: 660px;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.br-acts {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+.br-acts .btn.ghost {
+  background: #101012;
+}
+/* Wide enough for "copied", so the pair doesn't shift. */
+.br-acts .btn {
+  min-width: 132px;
+  justify-content: center;
+}
+
+/* ---------- contents ---------- */
+.br-toc {
+  position: sticky;
+  top: var(--bar);
+  z-index: 20;
+  border-block: 1px solid var(--line);
+  background: rgba(5, 5, 5, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: top 0.5s var(--ease);
+}
+.br-toc .wrap > div {
+  position: relative;
+  display: flex;
+  gap: 36px;
+}
+.br-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 15px;
+  color: var(--mute);
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+.br-toc a[aria-current] {
+  color: var(--paper);
+}
+.br-toc sup {
+  margin-left: 5px;
+  font: 500 11px/1 var(--f-mono);
+  color: var(--mute);
+  transform: translateY(-5px);
+}
+.br-toc i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 2px;
+  background: var(--paper);
+  transition:
+    transform 0.55s var(--ease),
+    width 0.55s var(--ease);
+}
+
+/* ---------- stories ---------- */
+/* A copied link lands clear of the top bar and the contents. */
+.br [id^="item-"] {
+  scroll-margin-top: calc(84px + var(--toc));
+}
+.br-n {
+  font: 600 14px/1.6 var(--f-display);
+  color: var(--paper);
+}
+.br-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.br-flag b {
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(5, 5, 5, 0.3);
+  font-family: var(--f-mono);
+  font-weight: 500;
+}
+/* A date that isn't settled yet. */
+.br-flag.soft {
+  background: none;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.br-flag.soft b {
+  border-color: var(--line-2);
+}
+.br-text {
+  text-wrap: pretty;
+}
+.br-text strong {
+  font-weight: 600;
+  color: var(--paper);
+}
+.br-lead {
+  padding: 30px var(--panel-pad) 40px;
+}
+.br-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-lead h3,
+.br-build h3 {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+.br-lead h3 {
+  margin-top: 14px;
+}
+.br-lead .br-text {
+  max-width: 44em;
+  margin-top: 16px;
+  line-height: 1.85;
+}
+/* A highlighter stroke, drawn as the line is reached. */
+.br-lead .br-text strong {
+  background: linear-gradient(
+      rgba(244, 244, 242, 0.2),
+      rgba(244, 244, 242, 0.2)
+    )
+    0 92% / 100% 0.42em no-repeat;
+}
+.br-take {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.br-take > span {
+  flex: none;
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-take p {
+  font-family: "BS Kai", "Kaiti SC", STKaiti, KaiTi, serif;
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--paper);
+}
+.br-act {
+  /* Above the link that covers the story. */
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -14px 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.br-act.on {
+  color: var(--paper);
+}
+.br-line {
+  --mx: -999px;
+  --my: -999px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: scale 0.35s var(--ease);
+}
+.br-line:has(.whole:active) {
+  scale: 0.992;
+}
+/* A pool of light under the pointer; it fades by --spot, like the edges. */
+.br-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px 150px at var(--mx) var(--my),
+    rgba(255, 255, 255, calc(var(--spot, 0) * 0.085)),
+    transparent
+  );
+}
+.br-line:first-child {
+  padding-top: 4px;
+}
+.br-line:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.br-lead + .br-line {
+  margin-top: 20px;
+}
+.br-line + .br-lead,
+.br-lead + .br-lead {
+  margin-top: 28px;
+}
+.br-line .br-n {
+  font-size: 13px;
+  line-height: 30px;
+  color: var(--mute);
+  transition: color 0.35s;
+}
+.br-line .br-flag {
+  margin-bottom: 10px;
+}
+.br-line h3 {
+  font-size: 19px;
+  line-height: 1.58;
+}
+.br-line .br-text {
+  max-width: 46em;
+  margin-top: 7px;
+  font-size: 16px;
+}
+.br-line .br-act {
+  margin: -6px 0 0;
+}
+.br-src {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+/* ---------- trending ---------- */
+.br-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+}
+.br-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-board h3 {
+  font: 600 17px/1.5 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.br-board a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.br-board b {
+  font-weight: 600;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+.br-board small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.br-rank,
+.br-metric {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 29px;
+  color: var(--mute);
+}
+.br-metric {
+  padding-left: 16px;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.br-board-text {
+  grid-column: 2 / -1;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ---------- try it ---------- */
+.br-duo {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin-top: 32px;
+}
+.br-build {
+  padding: 42px var(--panel-pad) 44px;
+}
+.br-need {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.br-need > span {
+  margin-right: 12px;
+  color: var(--mute);
+}
+.br-build ol {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.br-build li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.br-build li .br-n {
+  font-size: 13px;
+  line-height: 29px;
+  color: var(--mute);
+}
+.br-code {
+  margin-top: 32px;
+  border-radius: 14px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+.br-code > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-code pre {
+  padding: 20px 22px 24px;
+  overflow-x: auto;
+  font: 13px/1.8 var(--f-mono);
+  color: #dcdce0;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+/* Words for an agent read as text, not as code. */
+.br-code pre.say {
+  font: 16px/1.8 var(--f-body);
+  white-space: pre-wrap;
+}
+.br-build dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 36px;
+}
+.br-build dt {
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-build dd {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--paper);
+}
+
+/* ---------- end ---------- */
+.br-end {
+  position: relative;
+  padding: 72px 0 72px calc(var(--side) + var(--gap));
+}
+.br-end-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.br-end-foot .learn-link {
+  margin-left: auto;
+}
+
+/* ---------- motion ---------- */
+@media (hover: hover) {
+  .br-line:hover .br-n {
+    color: var(--paper);
+  }
+  .br-toc a:hover {
+    color: var(--paper);
+  }
+  .br-act:hover {
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .br-lead .br-text strong {
+      animation: br-mark linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 34%;
+    }
+  }
+}
+@keyframes br-mark {
+  from {
+    background-size: 0 0.42em;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .br-mast {
+    display: block;
+  }
+  .br-acts {
+    margin-top: 26px;
+  }
+  .br-boards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
+  }
+}
+@media (max-width: 760px) {
+  .br {
+    --toc: 50px;
+  }
+  .br-mast {
+    padding-block: 22px 8px;
+  }
+  .br-theme {
+    font-size: 18px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .br-acts .btn {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .br-toc .wrap > div {
+    gap: 24px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .br-toc a {
+    min-height: 48px;
+  }
+  .br-toc i {
+    bottom: 0;
+  }
+  .br-lead {
+    padding: 16px 20px 26px;
+  }
+  .br-meta {
+    gap: 10px;
+  }
+  .br-act {
+    margin-right: -12px;
+  }
+  .br-lead h3,
+  .br-build h3 {
+    margin-top: 8px;
+    font-size: 22px;
+    line-height: 1.48;
+  }
+  .br-build h3 {
+    margin-top: 0;
+  }
+  .br-lead .br-text {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .br-take {
+    display: block;
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+  .br-take p {
+    margin-top: 6px;
+    font-size: 19px;
+  }
+  .br-line {
+    grid-template-columns: 32px minmax(0, 1fr) 40px;
+    padding: 24px 0;
+  }
+  .br-lead + .br-line {
+    margin-top: 12px;
+  }
+  .br-line h3 {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .br-line .br-n,
+  .br-build li .br-n {
+    line-height: 27px;
+  }
+  .br-line .br-act {
+    margin: -8px -12px 0 0;
+  }
+  .br-board-head {
+    padding-bottom: 16px;
+  }
+  .br-board a {
+    padding: 20px 0;
+  }
+  .split-side .br-duo {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    width: 78px;
+    margin: 0;
+  }
+  #build .split-side > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #build .sub {
+    grid-column: 1;
+    margin-top: 6px;
+    text-align: left;
+  }
+  .br-build {
+    padding: 26px 20px 28px;
+  }
+  .br-build ol {
+    margin-top: 24px;
+  }
+  .br-build li {
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding: 16px 0;
+    font-size: 16px;
+  }
+  .br-code {
+    margin-top: 26px;
+  }
+  .br-code > div {
+    padding: 8px 8px 8px 16px;
+  }
+  .br-code .btn {
+    --h: 44px;
+    height: 44px;
+  }
+  .br-code pre {
+    padding: 16px 16px 20px;
+  }
+  .br-code pre.say {
+    font-size: 15.5px;
+  }
+  .br-build dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .br-end {
+    padding: 56px 0 24px;
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-20",
+  "edition": "weekend",
+  "range": "12.14–12.20",
+  "theme": "这周两件和澳洲有关：Gemini 智能体免费上线，政府说明年给前沿 AI 立法",
+  "leads": "AIHOT",
+  "product": [
+    {
+      "headline": "Gemini 新智能体在澳洲上线，免费用",
+      "short": "Gemini 智能体澳洲上线",
+      "body": "Gemini 新的「Agent」标签把提问、计划和后台跑腿**放进同一条对话**，每天早上整理当天要事。手机、网页、Mac、Windows 都有，18 岁以上的个人账号能用。",
+      "take": "它能从学校邮件里挑出截止日期放进日历，开学前先试试。",
+      "date": "12/15",
+      "source": "Google",
+      "url": "https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/"
+    },
+    {
+      "text": "**Claude Sheets 正式上线**：要一张预算表或进度表，Claude 直接做出带公式的表格，正在推给所有套餐，免费版也有",
+      "source": "Anthropic",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+    },
+    {
+      "text": "**Claude 桌面版 Quick write**：在任何应用里按住右 Command（Windows 右 Ctrl）说话，字直接打到光标处，免费版也能开",
+      "source": "Anthropic",
+      "url": "https://claude.com/changelog/dictate-with-quick-write"
+    }
+  ],
+  "ph": {
+    "when": "本周 · 截至 12/20",
+    "items": [
+      {
+        "name": "LayerPx",
+        "text": "把零散想法整理成计划树，一个人或团队都能用",
+        "metric": "617 票",
+        "url": "https://www.producthunt.com/products/layer-4"
+      },
+      {
+        "name": "PixVerse V7",
+        "text": "PixVerse 新一代 AI 视频生成模型",
+        "metric": "492 票",
+        "url": "https://www.producthunt.com/products/pixverse"
+      },
+      {
+        "name": "Ateve",
+        "text": "给 AI Agent 用的搜索 API，官方说成本远低于 Exa",
+        "metric": "452 票",
+        "url": "https://www.producthunt.com/products/ateve"
+      }
+    ]
+  },
+  "github": {
+    "when": "本周涨星",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "text": "用自己的 Claude Code 或 Codex 订阅同时跑一队 Agent，手机上也能管",
+        "metric": "+19,157 ★",
+        "url": "https://github.com/stablyai/orca"
+      },
+      {
+        "name": "DietrichGebert/ponytail",
+        "text": "让 Agent 少写代码：只写任务需要的，校验和安全处理不删",
+        "metric": "+6,668 ★",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "text": "把工具输出挡在 Agent 上下文外，本地运行，支持 Claude Code、Codex 等",
+        "metric": "+5,515 ★",
+        "url": "https://github.com/mksglu/context-mode"
+      }
+    ]
+  },
+  "model": [
+    {
+      "headline": "Gemini Helium 上线，API 免费层就能调",
+      "short": "Gemini Helium 免费可调",
+      "body": "接替 Gemini Hydrogen，**免费层和付费层都能用**。付费价每百万 token 输入 1.50、输出 7.50 美元，上下文 100 万。",
+      "take": "不想花钱就去 AI Studio 拿 key，调 `gemini-helium`。",
+      "date": "12/18",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "text": "**Meta 开源 Muse Glimmer 1.5**：30B，Apache 2.0 可商用，Meta 说一张消费级显卡就能跑",
+      "source": "Meta",
+      "url": "https://dev.meta.ai/models/muse-glimmer"
+    },
+    {
+      "text": "**OpenAI 发布 GPT-Live-1.2**：能边听边说、同时看视频的语音模型，API 已开放，ChatGPT 免费版默认用精简版",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "due": "1/14",
+      "text": "**OpenAI API 下线旧模型**：`gpt-4o`、`gpt-4.1` 和 mini 版，官方建议换 `gpt-6-luna`",
+      "source": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "flag": "下线"
+    },
+    {
+      "due": "1/22",
+      "text": "**Claude API 下线 `claude-opus-4-5`**：官方建议换成 `claude-opus-5-5`",
+      "source": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "flag": "下线"
+    }
+  ],
+  "policy": [
+    {
+      "headline": "Anthropic：下一代 Opus 起，\n拦下大模型预训练研究",
+      "short": "Opus 将拦预训练研究",
+      "body": "涉及 LLM 预训练数据、分词器、模型架构、优化器和 scaling 的请求，**不分模型大小一律拦下**，默认对所有用户生效。被拦的请求在 Claude 应用里会转给旧模型。",
+      "take": "做 NLP、LLM 方向项目或科研的，提前备好别的模型。",
+      "date": "12/18",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "flag": "新规"
+    },
+    {
+      "text": "**澳洲总理：明年为前沿 AI 立法**：开发商要接受独立评测、出事故要尽快上报，法案细节还没公布",
+      "source": "澳洲总理府",
+      "url": "https://www.pm.gov.au/media/press-conference-miami-usa"
+    }
+  ],
+  "other": [
+    {
+      "text": "**PyPI 上有假冒 Claude SDK 的包**：据 Island，`anthropic-utils`、`claude-utils` 会偷密钥，装过的要重建环境、换掉 key",
+      "source": "Island",
+      "url": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk",
+      "flag": "安全"
+    },
+    {
+      "text": "**OpenAI 研究**：问研究员自己 Codex 会话里的决定，43% 说不确定",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/human-oversight-of-ai-research"
+    },
+    {
+      "text": "**Anthropic 在悉尼又租下一座数据中心**：据 Reuters，在 Macquarie Park，55MW，租期 15 年",
+      "source": "Reuters",
+      "url": "https://www.aol.com/articles/australias-macquarie-technology-signs-anthropic-011809000.html"
+    }
+  ],
+  "build": {
+    "title": "用免费 key 调通一次 Gemini Helium",
+    "tested": "8 分钟",
+    "need": [
+      "Google 账号",
+      "Mac 终端（Windows 用 Git Bash）"
+    ],
+    "steps": [
+      "打开 aistudio.google.com，点 **Get API key** 建一个 key",
+      "复制配文里那段命令，把 `粘贴你的key` 换掉，在终端里跑",
+      "跑通后把 key 放进项目的 `.env`，再把 `.env` 写进 `.gitignore`"
+    ],
+    "copy": "export GEMINI_API_KEY=\"粘贴你的key\"\ncurl \"https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent\" \\\n  -H \"x-goog-api-key: $GEMINI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"contents\":[{\"parts\":[{\"text\":\"用一句话解释什么是 token\"}]}]}'",
+    "result": "终端返回一段 JSON，`text` 后面那句就是回答",
+    "trap": "免费层的请求可能被拿去改进模型，别发个人信息和作业原文"
+  }
+}

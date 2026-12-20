@@ -14,6 +14,29 @@ function words(text: string) {
   });
 }
 
+/** Chrome letters that rise one by one; words stay unbroken. */
+function Letters({ text }: { text: string }) {
+  return words(text).map(({ word, at }, w) => (
+    <Fragment key={w}>
+      {w > 0 && " "}
+      <span style={{ whiteSpace: "nowrap" }}>
+        {[...word].map((c, i) => (
+          <span
+            key={i}
+            className="c2"
+            style={{ "--i": at + i } as React.CSSProperties}
+          >
+            {c}
+          </span>
+        ))}
+      </span>
+    </Fragment>
+  ));
+}
+
+/** The first line may differ by language; the second is the same in both. */
+type Title = [string | { zh: string; en: string }, string?];
+
 type Readout = { k: Bi; v: { zh: string; en: string } };
 
 /**
@@ -25,34 +48,31 @@ export function LitTitle({
   as: Tag = "h1",
   className = "page-title",
 }: {
-  title: [string, string?];
+  title: Title;
   as?: "h1" | "h2";
   className?: string;
 }) {
+  const bilingual = typeof first !== "string";
   return (
     <Tag
       className={`display ${className}`}
-      aria-label={second ? `${first} ${second}` : first}
+      aria-label={bilingual ? undefined : second ? `${first} ${second}` : first}
     >
+      {bilingual && (
+        <span className="sr-only">
+          <T {...first} /> {second}
+        </span>
+      )}
       <span className="line" aria-hidden>
         <span className="ttl-a">
-          {words(first).map(({ word, at }, w) => (
-            <Fragment key={w}>
-              {w > 0 && " "}
-              {/* Letters animate one by one; words stay unbroken. */}
-              <span style={{ whiteSpace: "nowrap" }}>
-                {[...word].map((c, i) => (
-                  <span
-                    key={i}
-                    className="c2"
-                    style={{ "--i": at + i } as React.CSSProperties}
-                  >
-                    {c}
-                  </span>
-                ))}
-              </span>
-            </Fragment>
-          ))}
+          {bilingual ? (
+            <T
+              zh={<Letters text={first.zh} />}
+              en={<Letters text={first.en} />}
+            />
+          ) : (
+            <Letters text={first} />
+          )}
         </span>
       </span>
       {second && (
@@ -79,7 +99,7 @@ export function PageHead({
   /** Segment after ~/builderspace/, also used to number the page. */
   path: string;
   eyebrow: Bi;
-  title?: [string, string?];
+  title?: Title;
   aside?: Readout[];
 }) {
   const idx = NAV_LINKS.findIndex((l) => l.href === `/${path.split("/")[0]}`);

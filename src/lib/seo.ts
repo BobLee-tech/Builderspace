@@ -45,6 +45,11 @@ export const PUBLIC_PAGES = [
     name: "资源 Resources",
     note: "Workshop kits and tutorials",
   },
+  {
+    path: "/learn/ai-brief",
+    name: "AI 早报 AI brief",
+    note: "AI news with sources, in Chinese",
+  },
   { path: "/people", name: "成员 People", note: "Members and the core team" },
   { path: "/join", name: "加入 Join", note: "Join free in about a minute" },
   {
