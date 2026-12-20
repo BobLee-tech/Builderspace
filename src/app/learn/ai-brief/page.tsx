@@ -84,11 +84,17 @@ export default function BriefArchivePage() {
       </section>
 
       <div className="wrap">
-        <LatestBrief
-          brief={latest}
-          title={{ zh: "最新一期", en: "Latest issue" }}
-        />
-        {rows.length === 0 ? (
+        {latest && (
+          <LatestBrief
+            brief={latest}
+            title={{ zh: "最新一期", en: "Latest issue" }}
+          />
+        )}
+        {!latest ? (
+          <p className="learn-first">
+            <T zh="第一期准备中" en="The first issue is in the works" />
+          </p>
+        ) : rows.length === 0 ? (
           <p className="learn-first">
             <T
               zh="第一期，以后的每一期都收在这里"

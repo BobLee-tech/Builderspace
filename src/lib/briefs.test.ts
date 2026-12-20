@@ -98,6 +98,58 @@ describe("parseBrief", () => {
       file({ theme: "用 Claude\nCode 做，\n很快" }),
     );
     expect(b.theme).toBe("用 Claude Code 做，很快");
+    const title = (text: string) =>
+      itemTitle(
+        parseBrief("2026-01-05-am.json", file({ product: [{ ...row, text }] }))
+          .sections[0].items[0],
+      );
+    expect(title("换 `gpt-6`\n替换，\n`x`\n好")).toBe("换 gpt-6 替换，x 好");
+    expect(title("一行\n两行")).toBe("一行两行");
+  });
+
+  it("only takes bold before a colon as the title", () => {
+    const b = parseBrief(
+      "2026-01-05-am.json",
+      file({ product: [{ ...row, text: "**Claude**，发布了新东西" }] }),
+    );
+    expect(b.sections[0].items[0]).toMatchObject({ rest: "" });
+    expect(itemTitle(b.sections[0].items[0])).toBe("Claude，发布了新东西");
+  });
+
+  it("refuses a misspelt category, and names a missing field", () => {
+    const forImages = { issue: 7, title: "AI 早报", sources: ["OpenAI"] };
+    expect(parseBrief("2026-01-05-am.json", file(forImages)).slot).toBe("am");
+    expect(() =>
+      parseBrief("2026-01-05-am.json", file({ polcy: [row] })),
+    ).toThrow(/polcy/);
+    expect(() =>
+      parseBrief(
+        "2026-01-05-am.json",
+        file({ product: [row, { headline: "标题", url: row.url }] }),
+      ),
+    ).toThrow(/product\[1\]\.take/);
+  });
+
+  it("tells a command from words for an agent", () => {
+    const command = (copy: string) =>
+      parseBrief(
+        "2026-01-05-am.json",
+        file({ build: { title: "做", steps: ["一"], copy } }),
+      ).build?.command;
+    for (const c of [
+      "npx cinetic init",
+      'export KEY="粘贴你的key"\ncurl x',
+      "M=a/b\ncurl x",
+      'claude "帮我看看"',
+    ])
+      expect(command(c), c).toBe(true);
+    for (const c of [
+      "Use Cinetic to make a clip",
+      "Claude，帮我看看",
+      "claude 帮我看看",
+      "用 Cinetic 做",
+    ])
+      expect(command(c), c).toBe(false);
   });
 });
 

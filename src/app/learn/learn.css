@@ -17,6 +17,13 @@
 body:has(.top.hide) .learn {
   --bar: 0px;
 }
+/* A long address in a story breaks instead of widening the page. */
+.learn h3,
+.learn p,
+.learn dd,
+.learn li {
+  overflow-wrap: anywhere;
+}
 .learn h3 {
   font-family: var(--f-body);
   font-weight: 600;
@@ -615,6 +622,12 @@ a.tap:active,
   .kit-shots {
     height: 96px;
     margin-inline: 0;
+  }
+}
+/* The smallest phones: the longest title has to fit on its line. */
+@media (max-width: 350px) {
+  .learn .page-title {
+    font-size: 34px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

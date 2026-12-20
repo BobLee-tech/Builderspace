@@ -101,6 +101,14 @@ function download(href: string, name: string) {
   a.click();
 }
 
+/** One at a time: browsers drop downloads that start in the same instant. */
+async function downloadAll(images: BriefImage[]) {
+  for (const { src, name } of images) {
+    download(src, name);
+    await new Promise((r) => setTimeout(r, 300));
+  }
+}
+
 /**
  * Saves the issue's images. Phones get the share sheet, which puts all three in
  * Photos at once; computers get three downloads.
@@ -131,15 +139,10 @@ export function SaveImages({
           return;
         }
       }
-      for (const { src, name } of images) {
-        download(src, name);
-        // Browsers drop downloads that start in the same instant.
-        await new Promise((r) => setTimeout(r, 300));
-      }
+      await downloadAll(images);
     } catch (e) {
       // Closing the share sheet is a choice; anything else falls back.
-      if ((e as Error).name !== "AbortError")
-        images.forEach(({ src, name }) => download(src, name));
+      if ((e as Error).name !== "AbortError") await downloadAll(images);
     } finally {
       setBusy(false);
     }

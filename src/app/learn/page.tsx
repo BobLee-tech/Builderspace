@@ -60,15 +60,17 @@ export default async function LearnPage() {
       </section>
 
       <div className="wrap">
-        <LatestBrief
-          brief={allBriefs[0]}
-          title={{ zh: "AI 早报", en: "AI brief" }}
-          link={
-            <Link href="/learn/ai-brief" className="learn-link">
-              <T zh="看往期" en="Past issues" /> →
-            </Link>
-          }
-        />
+        {allBriefs.length > 0 && (
+          <LatestBrief
+            brief={allBriefs[0]}
+            title={{ zh: "AI 早报", en: "AI brief" }}
+            link={
+              <Link href="/learn/ai-brief" className="learn-link">
+                <T zh="看往期" en="Past issues" /> →
+              </Link>
+            }
+          />
+        )}
 
         <Split
           title={{ zh: "资料包", en: "Kits" }}

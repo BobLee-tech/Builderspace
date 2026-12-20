@@ -6,7 +6,7 @@
 
 1. 把早报仓库（`builderspace-brief`）里的 `issues/YYYY-MM-DD.json` 复制到 `src/content/briefs/`，改名为 `YYYY-MM-DD-am.json`（早报）或 `YYYY-MM-DD-pm.json`（晚报）。内容不用改。
 2. 想提供「下载三张图」，把同一期的三张 PNG 也放进去，文件名照旧（`ai-brief-YYYY-MM-DD-am-1-product.png` …）。先压一遍，一张 300 KB 左右就够。没有图，按钮不出现。
-3. 跑 `pnpm check`。字段缺了、链接不是 https、文件名和日期对不上，都会报错并写明是哪个文件。
+3. 跑 `pnpm check`。字段缺了或拼错、链接不是 https、文件名和日期对不上，都会报错并写明是哪个文件。
 4. 本地看一眼手机宽度，开 PR。
 
 测试稿（`…-test.json`）不要放进来，文件名不对会直接报错。

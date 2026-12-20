@@ -51,15 +51,33 @@ const board = z.object({
   when: text.optional(),
   items: z.array(z.object({ name: text, text, metric: text.optional(), url })),
 });
-const news = z.array(z.union([lead, row])).default([]);
+// A story with a headline is a lead, any other a row. Checked one by one, so
+// the message names the field that's wrong.
+const story = z.unknown().transform((v, ctx) => {
+  const isLead = typeof v === "object" && v !== null && "headline" in v;
+  const r = (isLead ? lead : row).safeParse(v);
+  if (r.success) return r.data;
+  for (const { path, message } of r.error.issues)
+    ctx.addIssue({ code: "custom", path, message });
+  return z.NEVER;
+});
+const news = z.array(story).default([]);
 
+// Strict, so a misspelt category can't quietly drop its stories.
 const issueFile = z
-  .object({
+  .strictObject({
     date: z.iso.date(),
     edition: z.enum(["daily", "weekend"]).default("daily"),
+    range: text.optional(),
     slot: z.enum(["am", "pm"]).optional(),
     theme: text.optional(),
     leads: text.optional(),
+    // Only the images use these (references/schema.md in builderspace-brief).
+    issue: z.unknown().optional(),
+    title: z.unknown().optional(),
+    boards_title: z.unknown().optional(),
+    sources: z.unknown().optional(),
+    categories: z.unknown().optional(),
     product: news,
     model: news,
     policy: news,
@@ -135,11 +153,26 @@ export type Brief = {
 
 /**
  * The files break lines by hand to fit a 750px image. The page wraps on its
- * own, so a break goes, or becomes a space between two Latin words.
+ * own, so a break goes, or becomes a space beside a Latin word or `code`.
  */
 const unbreak = (s: string) =>
-  s.replace(/([\w.,)]?)\n(\w?)/g, (_, a: string, b: string) =>
-    a && b ? `${a} ${b}` : a + b,
+  s.replace(/\s*\n\s*/g, (br, at: number) => {
+    const before = s.slice(0, at).replace(/\*+$/, "");
+    const after = s.slice(at + br.length).replace(/^\*+/, "");
+    const spaced =
+      (/[\w`%.,:;!?)]$/.test(before) && /^[\w`($]/.test(after)) ||
+      (/[\w`%]$/.test(before) && /^\p{Script=Han}/u.test(after)) ||
+      (/\p{Script=Han}$/u.test(before) && /^[\w`$]/.test(after));
+    return spaced ? " " : "";
+  });
+
+/**
+ * A program and its arguments, or a variable being set: something to run. A
+ * sentence for an AI can open with a Latin word too ("Claude，帮我…").
+ */
+const isCommand = (s: string) =>
+  /^(#|\$ |\.\/|[A-Z_][A-Z0-9_]*=|[a-z][\w.-]*(\s+[\x21-\x7e]|$))/.test(
+    s.trim(),
   );
 
 /** Titles on the site carry no full stop. */
@@ -192,8 +225,9 @@ export function parseBrief(path: string, data: unknown): Brief {
           date: i.date,
         };
       const line = unbreak(i.text);
-      // "**Title**：the rest": the two sit on lines of their own.
-      const bold = /^\*\*(.+?)\*\*[：:]?/.exec(line);
+      // "**Title**：the rest": the two sit on lines of their own. Bold that
+      // runs on into the sentence isn't a title.
+      const bold = /^\*\*(.+?)\*\*(?:[：:。]\s*|$)/.exec(line);
       return {
         ...base,
         kind: "row",
@@ -246,8 +280,7 @@ export function parseBrief(path: string, data: unknown): Brief {
       need: f.build.need,
       steps: f.build.steps.map(onPage),
       copy: f.build.copy,
-      // Commands open with a program's name, prompts with a sentence.
-      command: /^[\x21-\x7e]/.test(f.build.copy ?? ""),
+      command: isCommand(f.build.copy ?? ""),
       result: f.build.result && onPage(f.build.result),
       trap: f.build.trap && onPage(f.build.trap),
     },
