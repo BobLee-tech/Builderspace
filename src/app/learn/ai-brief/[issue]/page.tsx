@@ -32,6 +32,8 @@ import "../kai/kai.css";
 // Every issue is prerendered whole and read outside any <Suspense>, like the
 // event pages, so the HTML is the page itself and an unknown one is a 404.
 export function generateStaticParams() {
+  // The build refuses an empty list; with no issues yet, one that is a 404.
+  if (allBriefs.length === 0) return [{ issue: "none" }];
   return allBriefs.map((b) => ({ issue: b.id }));
 }
 

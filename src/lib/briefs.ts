@@ -171,8 +171,9 @@ const unbreak = (s: string) =>
  * sentence for an AI can open with a Latin word too ("Claude，帮我…").
  */
 const isCommand = (s: string) =>
-  /^(#|\$ |\.\/|[A-Z_][A-Z0-9_]*=|[a-z][\w.-]*(\s+[\x21-\x7e]|$))/.test(
-    s.trim(),
+  /^(\$ |\$env:|\.\/|cd |[A-Z_][A-Z0-9_]*=|[a-z][\w.-]*(\s+[\x21-\x7e]|$))/.test(
+    // Comments above a command don't count.
+    s.replace(/^(\s*#.*\n)+/, "").trim(),
   );
 
 /** Titles on the site carry no full stop. */

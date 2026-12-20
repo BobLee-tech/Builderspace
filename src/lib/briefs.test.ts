@@ -141,12 +141,15 @@ describe("parseBrief", () => {
       'export KEY="粘贴你的key"\ncurl x',
       "M=a/b\ncurl x",
       'claude "帮我看看"',
+      "cd 你的项目\nnpx cinetic",
+      "# 安装\nnpx cinetic",
     ])
       expect(command(c), c).toBe(true);
     for (const c of [
       "Use Cinetic to make a clip",
       "Claude，帮我看看",
       "claude 帮我看看",
+      "# 角色\n你是一个助手",
       "用 Cinetic 做",
     ])
       expect(command(c), c).toBe(false);

@@ -20,7 +20,7 @@ body:has(.top.hide) .learn {
 /* A long address in a story breaks instead of widening the page. */
 .learn h3,
 .learn p,
-.learn dd,
+.learn .br-build dd,
 .learn li {
   overflow-wrap: anywhere;
 }
