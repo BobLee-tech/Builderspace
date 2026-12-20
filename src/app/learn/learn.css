@@ -1,0 +1,626 @@
+/* Resources and the AI brief: the two-column section (its title beside what it
+   holds), the newest issue's card, the kits, and links that are titles. Flat
+   panels with one hairline; `.edge-lit` gets the site's pointer light. */
+
+.learn {
+  --side: 232px;
+  --gap: 56px;
+  /* How much of the top the sticky bar covers; it leaves on the way down. */
+  --bar: 64px;
+  /* The issue's contents bar, under it. */
+  --toc: 0px;
+  --panel-pad: 44px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #c9c9cc;
+}
+body:has(.top.hide) .learn {
+  --bar: 0px;
+}
+.learn h3 {
+  font-family: var(--f-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+.learn ul,
+.learn ol,
+.learn dl,
+.learn dd,
+.learn pre {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.learn .sub {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.learn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+/* ---------- masthead ---------- */
+.learn-mast > .wrap {
+  padding-top: clamp(14px, 2vw, 26px);
+  padding-bottom: 24px;
+}
+.learn .ph-eye a {
+  transition: color var(--dur-1);
+}
+/* The f of "brief" overhangs its line; only the rise needs clipping. */
+.learn .page-title .line {
+  overflow-x: visible;
+  overflow-y: clip;
+  white-space: nowrap;
+}
+/* Halftone cloth, faded on every side so it has no cut edge. */
+.cloth {
+  position: relative;
+  isolation: isolate;
+}
+.cloth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./ai-brief/dither.png") right -60px / 900px auto no-repeat;
+  mask-image:
+    linear-gradient(90deg, #000 calc(100% - 160px), transparent),
+    linear-gradient(transparent, #000 110px, #000 50%, transparent 97%);
+  mask-composite: intersect;
+}
+
+/* The dots stay out from behind small text. */
+.cloth .page-aside {
+  background: #0a0a0b;
+}
+
+/* ---------- sections ---------- */
+.split {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  gap: var(--gap);
+  padding-block: 88px;
+}
+.split[id] {
+  scroll-margin-top: var(--toc);
+}
+/* The smooth scroller stops 80px short by itself; a section brings its own
+   room. */
+html.lenis .split[id] {
+  scroll-margin-top: calc(var(--toc) - 80px);
+}
+.split.newest {
+  padding-top: 24px;
+}
+.split + .split::before,
+.split + .br-end::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--line-2),
+    var(--line-2) 70%,
+    transparent
+  );
+  transform-origin: left;
+}
+.split-side > div {
+  position: sticky;
+  top: calc(var(--bar) + var(--toc) + 38px);
+  transition: top 0.5s var(--ease);
+}
+.split .h2 {
+  font-size: 30px;
+  line-height: 1.25;
+  color: var(--paper);
+}
+.split-side .sub {
+  margin-top: 12px;
+}
+.split-side .learn-link {
+  margin-top: 14px;
+}
+
+/* ---------- panels and titles that are links ---------- */
+.edge-lit {
+  --mx: -999px;
+  --my: -999px;
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.edge-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      260px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--spot, 0) * 0.55)),
+      transparent 65%
+    ),
+    rgba(255, 255, 255, 0.13);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.learn .u {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+    no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.title-link .go {
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  color: var(--mute);
+  transition: color 0.4s;
+}
+.title-link .go b {
+  grid-area: 1 / 1;
+  font-weight: 400;
+  transition: transform 0.55s var(--ease);
+}
+.title-link .go.out b + b {
+  transform: translate(-110%, 110%);
+}
+.title-link .go.on b + b {
+  transform: translateX(-110%);
+}
+.title-link:focus-visible .u {
+  background-size: 100% 1px;
+}
+/* The link covers its card. */
+.title-link.whole::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* A card that opens something gives a little under the press. */
+.tap {
+  overflow: hidden;
+  transition: scale 0.35s var(--ease);
+}
+a.tap:active,
+.tap:has(.whole:active) {
+  scale: 0.988;
+}
+/* A soft band of light crosses it once on hover. */
+.tap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 60%
+  );
+  transform: translateX(-110%);
+}
+
+/* ---------- the newest issue ---------- */
+.split.newest .h2 {
+  font-size: 17px;
+  color: #c9c9cc;
+}
+.newest-day {
+  margin-top: 14px;
+  font: 300 64px/1 var(--f-display);
+  letter-spacing: -0.06em;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.newest-card {
+  display: block;
+  padding: var(--panel-pad) var(--panel-pad) 24px;
+}
+.newest-card h3 {
+  max-width: 24em;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.newest-card ul {
+  margin-top: 32px;
+}
+.newest-card li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  color: var(--paper);
+}
+.newest-card small {
+  font-size: 14px;
+  color: var(--mute);
+}
+.newest-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+/* The site's looping arrow chip, in porcelain. */
+.newest-foot .arr {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--mat-button);
+  color: var(--ink);
+}
+.newest-foot .arr b {
+  grid-area: 1 / 1;
+  display: grid;
+  transition: transform 0.55s var(--ease);
+}
+.newest-foot .arr b + b {
+  transform: translateX(-260%);
+}
+.learn-first {
+  padding: 24px 0 88px calc(var(--side) + var(--gap));
+  color: var(--mute);
+}
+
+/* ---------- issues as lines ---------- */
+.learn .digest-list {
+  margin-top: 0;
+  color: var(--paper);
+}
+.learn .dg {
+  grid-template-columns: 96px minmax(0, 1fr) 32px;
+  padding-block: 28px;
+}
+.learn .dg-main b {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.learn .dg-main small {
+  font-size: 14px;
+}
+.learn .dg-go {
+  justify-self: end;
+}
+
+/* ---------- archive: many issues ---------- */
+.br-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.br-filters .chip {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+.br-month + .br-month {
+  margin-top: 28px;
+}
+.br-month summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  font-size: 14px;
+  color: var(--mute);
+  list-style: none;
+  cursor: pointer;
+}
+.br-month summary::-webkit-details-marker {
+  display: none;
+}
+.br-month summary b {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--paper);
+}
+.br-month summary i {
+  width: 9px;
+  height: 9px;
+  margin: 0 10px 0 auto;
+  border: solid var(--mute);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.4s var(--ease);
+}
+.br-month[open] summary i {
+  rotate: 225deg;
+}
+
+/* ---------- kits ---------- */
+.kits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.kit {
+  padding: 22px 28px 34px;
+}
+.kit > .sub {
+  margin-top: 24px;
+}
+.kit h3 {
+  text-wrap: balance;
+  margin-top: 8px;
+  font-size: 21px;
+  line-height: 1.5;
+}
+.kit > p:not(.sub) {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.kit .links {
+  margin-top: 18px;
+}
+.kit-term,
+.kit-shots {
+  height: 168px;
+  margin-inline: -6px;
+}
+/* Like a real terminal: the newest line is always in view. */
+.kit-term {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: #cfcfd2;
+  overflow: hidden;
+}
+.kit-term::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto;
+  z-index: 1;
+  height: 22px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(#000 30%, transparent);
+}
+.kit-term .term-body {
+  flex: none;
+  min-height: 100%;
+  padding: 18px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kit-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.kit-shots img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+}
+
+/* ---------- motion ---------- */
+@media (hover: hover) {
+  .learn .ph-eye a:hover {
+    color: var(--paper);
+  }
+  .title-link:hover .u,
+  .br-board a:hover .u {
+    background-size: 100% 1px;
+  }
+  .title-link:hover .go {
+    color: var(--paper);
+  }
+  .title-link:hover .go b + b {
+    transform: none;
+  }
+  .title-link:hover .go.out b:first-child {
+    transform: translate(110%, -110%);
+  }
+  .title-link:hover .go.on b:first-child {
+    transform: translateX(110%);
+  }
+  .tap:hover::before {
+    transform: translateX(110%);
+    transition: transform 1.1s var(--ease);
+  }
+  .newest-card:hover .arr b:first-child {
+    transform: translateX(260%);
+  }
+  .newest-card:hover .arr b + b {
+    transform: none;
+  }
+  .learn .dg:hover .dg-go {
+    transform: translateX(4px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .newest-card,
+    .kit,
+    .br-lead,
+    .br-line,
+    .br-board,
+    .br-build {
+      animation: rv-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .split + .split::before,
+    .split + .br-end::before {
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .learn {
+    --side: 168px;
+    --gap: 32px;
+    --panel-pad: 30px;
+  }
+  .newest-day {
+    font-size: 46px;
+  }
+  .kits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .learn {
+    --panel-pad: 20px;
+  }
+  .learn > * > .wrap,
+  .learn > .wrap {
+    padding-inline: 20px;
+  }
+  .cloth::before {
+    background-position: right -90px top -30px;
+    background-size: 470px auto;
+    opacity: 0.8;
+  }
+  .split {
+    display: block;
+    padding-block: 60px;
+  }
+  .split-side > div {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 16px;
+    margin-bottom: 28px;
+  }
+  .split .h2 {
+    font-size: 26px;
+  }
+  .split-side .sub,
+  .split-side .learn-link {
+    margin-top: 0;
+    text-align: right;
+  }
+  .split.newest {
+    padding-top: 8px;
+  }
+  .newest .split-side > div {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+    margin-bottom: 18px;
+  }
+  .split.newest .h2 {
+    font-size: 17px;
+  }
+  .newest-day {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+  /* The link takes the weekday's place. */
+  .newest .sub:has(+ .learn-link) {
+    display: none;
+  }
+  .newest .learn-link {
+    justify-self: end;
+  }
+  .edge-lit {
+    border-radius: 18px;
+  }
+  .newest-card {
+    padding: 26px 20px 16px;
+  }
+  .newest-card h3 {
+    font-size: 23px;
+    line-height: 1.5;
+  }
+  .newest-card ul {
+    margin-top: 22px;
+  }
+  .newest-card li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 14px 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  html[data-lang="en"] .newest-card li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .newest-foot {
+    padding-top: 16px;
+  }
+  .learn-first {
+    padding: 0 0 60px;
+  }
+  .learn .dg {
+    grid-template-columns: 62px minmax(0, 1fr) 20px;
+    gap: 12px;
+    padding-block: 24px;
+  }
+  .learn .dg-no {
+    font-size: 32px;
+  }
+  .learn .dg-main b {
+    font-size: 16.5px;
+  }
+  .br-filters {
+    flex-wrap: nowrap;
+    margin: 0 -20px 24px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .kit {
+    padding: 18px 20px 28px;
+  }
+  .kit-term {
+    margin-inline: 0;
+  }
+  .kit-shots {
+    height: 96px;
+    margin-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn *,
+  .learn *::before,
+  .learn *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

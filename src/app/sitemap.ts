@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { allBriefs } from "@/lib/briefs";
 import { getEvents, getProjects, getTeam } from "@/lib/data";
 import { allEventMaterials } from "@/lib/event-materials";
 import { foundersWithProfiles } from "@/lib/founder-profiles";
@@ -19,6 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...allEventMaterials()
       .filter(([slug]) => events.some((e) => e.slug === slug))
       .map(([slug]) => ({ url: `${siteUrl}/learn/${slug}` })),
+    ...allBriefs.map((b) => ({
+      url: `${siteUrl}/learn/ai-brief/${b.id}`,
+      lastModified: b.date,
+    })),
     ...projects.map((p) => ({
       url: `${siteUrl}/projects/${p.slug}`,
       lastModified: p.updatedAt,

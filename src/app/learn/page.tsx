@@ -3,6 +3,7 @@ import { biText, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHead } from "@/components/page-head";
+import { allBriefs } from "@/lib/briefs";
 import { getEvents, getTutorials, getWeeklyPicks } from "@/lib/data";
 import { getEventMaterials } from "@/lib/event-materials";
 import { eventCopy } from "@/lib/event-pages";
@@ -10,7 +11,9 @@ import { getEventResults } from "@/lib/event-results";
 import type { SiteEvent } from "@/lib/types";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { T } from "@/components/t";
+import { Go, LatestBrief, Split } from "./ai-brief/parts";
 import { Typewriter } from "./terminal";
+import "./learn.css";
 
 export const metadata: Metadata = pageMeta("/learn", {
   title: "资源 Resources",
@@ -31,13 +34,13 @@ export default async function LearnPage() {
   const packs = events.filter((e) => getEventMaterials(e.slug)).reverse();
 
   return (
-    <>
-      <section className="sec first">
+    <div className="learn">
+      <section className="learn-mast">
         <div className="wrap">
           <PageHead
             path="learn"
-            eyebrow={{ zh: "资源 / Resources", en: "Resources" }}
-            title={["Grab a kit.", "Ship it."]}
+            eyebrow={{ zh: "资源", en: "Resources" }}
+            title={["Grab a kit", "Ship it"]}
             aside={[
               {
                 k: { zh: "工作坊", en: "Workshops" },
@@ -53,63 +56,73 @@ export default async function LearnPage() {
               },
             ]}
           />
-          <div className="lgrid">
-            <article className="lcard">
-              <div className="term">
-                <div className="term-bar">
-                  <span className="dots" aria-hidden>
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="mono mute">workshop.sh</span>
-                  <span className="mono mute">zsh</span>
-                </div>
+        </div>
+      </section>
+
+      <div className="wrap">
+        <LatestBrief
+          brief={allBriefs[0]}
+          title={{ zh: "AI 早报", en: "AI brief" }}
+          link={
+            <Link href="/learn/ai-brief" className="learn-link">
+              <T zh="看往期" en="Past issues" /> →
+            </Link>
+          }
+        />
+
+        <Split
+          title={{ zh: "资料包", en: "Kits" }}
+          sub={<T zh="工作坊后 48 小时内" en="Within 48h of a workshop" />}
+        >
+          <div className="kits">
+            <article className="kit tap edge-lit">
+              <div className="kit-term">
                 <Typewriter />
               </div>
-              <div className="body">
-                <span className="mono mute">
-                  <T zh="一场工作坊 · 2 小时" en="One workshop · 2 hours" />
-                </span>
-                <h3 style={{ fontSize: 20 }}>
-                  <T
-                    zh="从一个想法到一个能发给朋友的链接"
-                    en="From an idea to a link you can send a friend"
-                  />
-                </h3>
-                <p className="mute">
-                  <T
-                    zh="把想法拆成 3 个功能，让 AI 写，自己逐行读懂，再部署到 Vercel。"
-                    en="Split the idea into three features, let AI write them, read every line yourself, then deploy to Vercel."
-                  />
-                </p>
-              </div>
+              <p className="sub">
+                <T zh="一场工作坊 · 2 小时" en="One workshop · 2 hours" />
+              </p>
+              <h3>
+                <Link href="/events" className="title-link whole">
+                  <span className="u">
+                    <T
+                      zh="从一个想法到一个能发给朋友的链接"
+                      en="From an idea to a link you can send a friend"
+                    />
+                  </span>
+                  <Go to="on" />
+                </Link>
+              </h3>
+              <p>
+                <T
+                  zh="把想法拆成 3 个功能，让 AI 写，自己逐行读懂，再部署到 Vercel。"
+                  en="Split the idea into three features, let AI write them, read every line yourself, then deploy to Vercel."
+                />
+              </p>
             </article>
 
             {packs.map((e) => (
               <PackCard key={e.slug} event={e} />
             ))}
             {packs.length + tutorials.length === 0 ? (
-              <div className="empty">
+              <p className="empty">
                 <T
-                  zh="首场工作坊结束后，讲义、示例仓库和录屏会出现在这里。"
-                  en="Slides, example repos and recordings appear here after the first workshop."
+                  zh="首场工作坊结束后，讲义、示例仓库和录屏会出现在这里"
+                  en="Slides, example repos and recordings appear here after the first workshop"
                 />
-              </div>
+              </p>
             ) : (
               tutorials.map((t) => (
                 <article
                   key={t.title}
                   id={t.eventSlug ?? undefined}
-                  className="box"
+                  className="kit edge-lit"
                 >
                   {t.publishedAt && (
-                    <span className="mono mute">
-                      {formatDate(t.publishedAt)}
-                    </span>
+                    <p className="sub">{formatDate(t.publishedAt)}</p>
                   )}
-                  <h3 style={{ fontSize: 20 }}>{t.title}</h3>
-                  {t.summary && <p className="mute">{t.summary}</p>}
+                  <h3>{t.title}</h3>
+                  {t.summary && <p>{t.summary}</p>}
                   <div className="links">
                     {t.slidesUrl && (
                       <ExtLink href={t.slidesUrl}>
@@ -131,36 +144,17 @@ export default async function LearnPage() {
               ))
             )}
           </div>
-        </div>
-      </section>
+        </Split>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <p className="eyebrow mono">
-                <T zh="精选 · Picks" en="Picks" />
-              </p>
-              <h2 className="h2">
-                <T
-                  zh="一篇资讯，加校内活动。"
-                  en="One read, plus what’s on around campus."
-                />
-              </h2>
-            </div>
-            <span className="mono mute">
-              <T
-                zh="不定期更新 · 只写摘要，附原文链接"
-                en="Now and then · summaries with a link to the source"
-              />
-            </span>
-          </div>
+        <Split
+          title={{ zh: "精选", en: "Picks" }}
+          sub={
+            <T zh="一篇资讯，加校内活动" en="One read, plus what’s on campus" />
+          }
+        >
           {picks.length === 0 ? (
             <p className="empty">
-              <T
-                zh="第一期精选筹备中。"
-                en="The first issue is in the works."
-              />
+              <T zh="第一期精选筹备中" en="The first issue is in the works" />
             </p>
           ) : (
             <div className="digest-list">
@@ -175,20 +169,18 @@ export default async function LearnPage() {
                   <span className="dg-no">
                     {String(picks.length - i).padStart(2, "0")}
                   </span>
-                  <span className="mono mute dg-date">
-                    {formatShortDate(p.pickedOn)}
-                  </span>
                   <span className="dg-main">
+                    <small className="mute">
+                      {formatShortDate(p.pickedOn)} ·{" "}
+                      {p.kind === "news" ? (
+                        <T zh="资讯" en="Read" />
+                      ) : (
+                        <T zh="校内活动" en="On campus" />
+                      )}{" "}
+                      · {p.sourceName}
+                    </small>
                     <b>{p.title}</b>
                     <small className="mute">{p.summary}</small>
-                  </span>
-                  <span className="mono mute dg-src">
-                    {p.kind === "news" ? (
-                      <T zh="资讯" en="Read" />
-                    ) : (
-                      <T zh="校内活动" en="On campus" />
-                    )}{" "}
-                    · {p.sourceName}
                   </span>
                   <span className="dg-go" aria-hidden>
                     ↗
@@ -197,48 +189,50 @@ export default async function LearnPage() {
               ))}
             </div>
           )}
-        </div>
-      </section>
-    </>
+        </Split>
+      </div>
+    </div>
   );
 }
 
-/** An event's materials pack: a peek at the wall, then open it. */
+/** Titles on this page carry no full stop. */
+const noStop = (s: string) => s.replace(/[。.]$/, "");
+
+/** An event's materials pack: a peek at the wall. The whole card opens it. */
 function PackCard({ event }: { event: SiteEvent }) {
   const m = getEventMaterials(event.slug)!;
+  const { title } = eventCopy(event);
   const shots = (getEventResults(event.slug)?.works ?? [])
     .filter((w) => !w.organiser)
     .slice(0, 3);
   return (
-    <article id={event.slug} className="box lpack">
-      <Link href={`/learn/${event.slug}`} className="lpack-link">
-        {shots.length > 0 && (
-          <span className="lpack-shots" aria-hidden>
-            {shots.map((w) => (
-              <Image
-                key={w.url}
-                src={w.shot}
-                alt=""
-                width={1280}
-                height={800}
-                sizes="(max-width: 640px) 33vw, 200px"
-              />
-            ))}
+    <article id={event.slug} className="kit tap edge-lit">
+      {shots.length > 0 && (
+        <div className="kit-shots" aria-hidden>
+          {shots.map((w) => (
+            <Image
+              key={w.url}
+              src={w.shot}
+              alt=""
+              width={1280}
+              height={800}
+              sizes="(max-width: 760px) 50vw, 280px"
+            />
+          ))}
+        </div>
+      )}
+      <p className="sub">{formatDate(event.startsAt)}</p>
+      <h3>
+        <Link href={`/learn/${event.slug}`} className="title-link whole">
+          <span className="u">
+            <T zh={noStop(title.zh)} en={noStop(title.en)} />
           </span>
-        )}
-        <span className="mono mute">{formatDate(event.startsAt)}</span>
-        <h3 style={{ fontSize: 20 }}>
-          <T {...eventCopy(event).title} />
-        </h3>
-        <span className="mute">
-          <T {...m.lede} />
-        </span>
-      </Link>
-      <div className="links">
-        <Link href={`/learn/${event.slug}`} className="text-link">
-          <T zh="打开资料包" en="Open the materials" /> →
+          <Go to="on" />
         </Link>
-      </div>
+      </h3>
+      <p>
+        <T {...m.lede} />
+      </p>
     </article>
   );
 }

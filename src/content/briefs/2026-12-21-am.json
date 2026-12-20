@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-21",
+  "theme": "周末版之外的几件：Skydive 上了 Windows，DeepSeek 和 Meta 各出新模型",
+  "leads": "AIHOT",
+  "product": [
+    {
+      "headline": "Skydive 上了 Windows，Plus 每周免费 1 小时",
+      "short": "Skydive 上 Windows，Plus 限时免费",
+      "body": "ChatGPT 用语音和文字直接操作电脑的 Skydive，从 Mac 扩展到 Windows 桌面版。**Plus 用户每周可免费用 1 小时**，到 1/2 为止；欧洲、英国、瑞士不在范围内。",
+      "take": "有 Plus 的现在就能试，每 7 天重置一次。",
+      "flag": "截止",
+      "due": "1/2",
+      "date": "12/18",
+      "source": "OpenAI",
+      "url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo"
+    }
+  ],
+  "ph": {
+    "when": "12/19 日榜",
+    "items": [
+      {
+        "name": "polystatus.dev",
+        "text": "输入域名就生成一个免费状态页，自动找服务、配品牌色、测在线率",
+        "metric": "215 票",
+        "url": "https://www.producthunt.com/products/polylane"
+      },
+      {
+        "name": "Botato",
+        "text": "把你在用的 AI agent 拉进 Google Meet 和 Teams 会议，会后发纪要",
+        "metric": "202 票",
+        "url": "https://www.producthunt.com/products/botato-2"
+      },
+      {
+        "name": "Agentrail",
+        "text": "给会被 AI agent 使用的产品做分析、评测和访问网关，核心开源",
+        "metric": "156 票",
+        "url": "https://www.producthunt.com/products/agentrail-2"
+      }
+    ]
+  },
+  "github": {
+    "when": "今日涨星",
+    "items": [
+      {
+        "name": "Leonxlnx/cinetic",
+        "text": "给 coding agent 用的动效短片 skill，出片的同时给你改片的代码",
+        "metric": "+1,368 ★",
+        "url": "https://github.com/Leonxlnx/cinetic"
+      },
+      {
+        "name": "google/GNM",
+        "text": "Google 开源的 3D 人体参数化模型，先放出头部模型和单目重建",
+        "metric": "+1,241 ★",
+        "url": "https://github.com/google/GNM"
+      },
+      {
+        "name": "debpalash/VoiceStudio",
+        "text": "本地运行的语音工作室：克隆音色、视频配音、听写和转录",
+        "metric": "+656 ★",
+        "url": "https://github.com/debpalash/VoiceStudio"
+      }
+    ]
+  },
+  "model": [
+    {
+      "headline": "DeepSeek V4.1 Flash 出新版，\nAPI 名字和价格都不变",
+      "short": "DeepSeek V4.1-Flash-1214",
+      "body": "新检查点 `1214` 换下 10 月版，权重 MIT 许可放在 Hugging Face。API 仍叫 `deepseek-flash`，**调用方式和价格都没变**；官方测 Terminal-Bench 4.1 达 61.1。",
+      "take": "已在调 `deepseek-flash` 的不用改代码，重跑一遍评测。",
+      "date": "12/14",
+      "source": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/news/news261214"
+    },
+    {
+      "text": "**Meta 开放 Muse Realtime Voice**：语音对语音模型，200 多种预设音色，每分钟 0.02 美元",
+      "source": "Meta",
+      "url": "https://research.meta.ai/blog/muse-realtime-voice"
+    }
+  ],
+  "other": [
+    {
+      "headline": "Anthropic 放出 Rattle：\n给 AI 写的代码做证明",
+      "short": "Anthropic 开源 Rattle",
+      "body": "Rust 风格的依赖类型语言，目标是把程序正确性一路证明到可执行文件的字节，调试构建想比 Rust 快 10 倍。**研究预览，不维护、未做安全审计**。",
+      "take": "读 README 看它怎么证明代码，别用进正式项目。",
+      "date": "12/17",
+      "source": "Anthropic",
+      "url": "https://github.com/anthropics/rattle"
+    },
+    {
+      "text": "**OpenAI 模型 28 小时写好 Etched 芯片内核**：从零写 Kimi-K3 注意力内核，跑到估算上限的 97%",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/faster-inference-with-etched/"
+    }
+  ],
+  "build": {
+    "title": "让 coding agent 给项目剪一支发布短片",
+    "need": [
+      "Claude Code 或 Codex",
+      "Node.js",
+      "一个能跑的小项目"
+    ],
+    "steps": [
+      "在项目文件夹里运行 `npx skills add Leonxlnx/cinetic --skill cinetic-studio`",
+      "新开一个对话，把配文里那段 brief 发给 agent",
+      "片子出来后挑一句文案让它改，再导出一次"
+    ],
+    "copy": "用 Cinetic Studio 给这个项目做一支 20 秒的发布短片：第一句话说它解决什么问题，中间展示两个真实界面，结尾放项目名和网址。导出 1080p，不加背景音乐。",
+    "result": "项目里多出一支视频，和生成它的代码",
+    "trap": "别直接用流行歌当配乐，用自己有版权的音乐"
+  }
+}
