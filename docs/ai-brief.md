@@ -9,6 +9,8 @@
 1. 打开 PR 下面 Vercel 评论里的预览，按 PR 里的清单对照原文核对。
 2. 没问题就回复「审过了」。`.github/workflows/brief-approve.yml` 等检查通过后合并，几分钟后上线。要改就在 PR 里说，改稿重出图会更新同一个 PR。
 
+早报仓库设了 `site.auto_review` 时不用等人：独立 AI 评审通过后，发布脚本用 `BobLee-tech` 账号自动回复「审过了」，PR 说明里附评审记录（改了什么、原文怎么说、这期最容易错在哪）。人随时可以在 PR 里提意见或自己回复。
+
 只认 `BobLee-tech` 的回复，换审核人改那个文件的 `if`。草稿（「动手」还没实测）、改了 `src/content/briefs/` 以外文件的、fork 来的 PR 都不会合并。
 
 ## 手动加一期
