@@ -93,7 +93,7 @@ export const sampleEvents: SiteEvent[] = [
     capacity: 20,
     registrationClosesAt: null,
     seatQuotas: null,
-    dateTbc: true,
+    dateTbc: false,
   },
 ];
 
