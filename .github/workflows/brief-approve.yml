@@ -1,0 +1,92 @@
+# AI brief: the reviewer replies 审过了 on an issue's PR, and once its checks
+# pass the PR merges itself, so the issue goes live. The PRs are opened by
+# builderspace-brief's scripts/publish.mjs (docs/ai-brief.md).
+#
+# It runs the default branch's copy of this file and never checks out the PR,
+# and merges only when all of these hold: the comment is the reviewer's, the
+# PR is a ready (not draft) brief/ branch of this repo, it changes nothing
+# outside src/content/briefs/, and its head is still the commit it checked.
+
+name: brief-approve
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: brief-approve-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+# The reviewer is named in the job's if below.
+
+jobs:
+  merge:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '审过了') &&
+      github.event.comment.user.login == 'BobLee-tech'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.issue.number }}
+    steps:
+      - name: Check the PR is a brief that's ready
+        id: pr
+        run: |
+          set -euo pipefail
+          say() { gh pr comment "$PR" --body "$1"; }
+          info=$(gh pr view "$PR" --json state,isDraft,isCrossRepository,headRefName,headRefOid,files)
+          state=$(jq -r .state <<<"$info")
+          head=$(jq -r .headRefName <<<"$info")
+          if [[ "$state" != OPEN || "$head" != brief/* || $(jq -r .isCrossRepository <<<"$info") == true ]]; then
+            echo "Not an open brief PR from this repo; nothing to do."
+            exit 0
+          fi
+          if [[ $(jq -r .isDraft <<<"$info") == true ]]; then
+            say "还是草稿（多半是「动手」还没实测），没有合并。填好 tested、重出图，PR 转成待审后再回复「审过了」。"
+            exit 0
+          fi
+          outside=$(jq -r '.files[].path | select(startswith("src/content/briefs/") | not)' <<<"$info")
+          if [[ -n "$outside" ]]; then
+            say "这个 PR 改了早报目录以外的文件，不自动合并，请手动处理：
+          $outside"
+            exit 0
+          fi
+          echo "sha=$(jq -r .headRefOid <<<"$info")" >>"$GITHUB_OUTPUT"
+          echo "head=$head" >>"$GITHUB_OUTPUT"
+          echo "id=${head#brief/}" >>"$GITHUB_OUTPUT"
+          gh pr comment "$PR" --body "收到，等检查通过后合并。"
+
+      - name: Wait for the checks
+        if: steps.pr.outputs.sha
+        run: |
+          set -uo pipefail
+          # The checks may not have reported yet right after a push.
+          for i in $(seq 1 20); do
+            gh pr checks "$PR" >/dev/null 2>&1 && break
+            [[ $(gh pr checks "$PR" 2>&1) == *"no checks reported"* ]] || break
+            sleep 15
+          done
+          if ! gh pr checks "$PR" --watch --interval 20 --fail-fast; then
+            gh pr comment "$PR" --body "有检查没通过，没有合并。看上面失败的那项，改好重出图后再回复「审过了」。"
+            exit 1
+          fi
+
+      - name: Merge
+        if: steps.pr.outputs.sha
+        run: |
+          set -euo pipefail
+          if ! gh pr merge "$PR" --squash --match-head-commit "${{ steps.pr.outputs.sha }}"; then
+            gh pr comment "$PR" --body "没合并成：审过之后 PR 又有了新提交，或者有冲突。看一眼最新的内容，再回复一次「审过了」。"
+            exit 1
+          fi
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/${{ steps.pr.outputs.head }}" || true
+          gh pr comment "$PR" --body "已合并，Vercel 部署好之后上线（通常几分钟）：https://www.builderspace.dev/learn/ai-brief/${{ steps.pr.outputs.id }}"
