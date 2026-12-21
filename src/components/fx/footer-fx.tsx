@@ -3,7 +3,7 @@
 import { ArrowRight, ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { scrollToTop } from "@/lib/smooth-scroll";
 import { NAV_LINKS, cleanPath, isActive } from "../nav-links";
 import { T } from "../t";
@@ -66,9 +66,32 @@ const pageIndex = (path: string) =>
     (l) => isActive(path, l.href) && (l.href !== "/" || path === "/"),
   );
 
+const noSubscribe = () => () => {};
+
+/**
+ * The band streams in its own <Suspense>. Until the browser shows the streamed
+ * part (a background tab doesn't, a slow line delays it), React can't hydrate
+ * it, and a route change doesn't reach it either: it hydrates later, after the
+ * reader has moved on. So it hydrates for the page its HTML was rendered for,
+ * read from that HTML, and React re-renders it for the current page straight
+ * after; hydrating with the new page's text failed with a mismatch.
+ */
+function useBandPath() {
+  const live = cleanPath(usePathname());
+  return useSyncExternalStore(
+    noSubscribe,
+    () => live,
+    () =>
+      (typeof document === "undefined"
+        ? undefined
+        : document.querySelector<HTMLElement>(".foot-next[data-path]")?.dataset
+            .path) ?? live,
+  );
+}
+
 /** Full-width band at the end of each page that links to the next one. */
 export function FootNext() {
-  const pathname = cleanPath(usePathname());
+  const pathname = useBandPath();
   const section = NAV_LINKS.map((l) => l.href)
     .filter((h) => h !== "/")
     .find((h) => pathname.startsWith(h));
@@ -146,6 +169,7 @@ export function FootNext() {
       ref={band}
       href={to}
       className="foot-next"
+      data-path={pathname}
       onPointerEnter={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty(
