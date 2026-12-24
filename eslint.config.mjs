@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built output of the Christmas story, not source.
+    "public/christmas/**",
   ]),
 ]);
 
