@@ -15,13 +15,21 @@ export function Games() {
           <div>
             <h3>
               <T
-                zh="这个圣诞节，你会是哪一块拼图？"
+                zh={<Phrases of={["这个圣诞节，", "你会是哪一块拼图？"]} />}
                 en="Which puzzle piece are you this Christmas?"
               />
             </h3>
             <p className="game-line">
               <T
-                zh="礼盒一开，拼图飞了满镇，答十道题帮他们找回来"
+                zh={
+                  <Phrases
+                    of={[
+                      "礼盒一开，",
+                      "拼图飞了满镇，",
+                      "答十道题帮他们找回来",
+                    ]}
+                  />
+                }
                 en="Puzzle pieces are all over town. Answer ten questions to help find them"
               />
             </p>
@@ -31,4 +39,13 @@ export function Games() {
       </a>
     </Split>
   );
+}
+
+/** Chinese that wraps only between phrases: Safari's keep-all ignores commas. */
+function Phrases({ of }: { of: string[] }) {
+  return of.map((p) => (
+    <span key={p} className="phrase">
+      {p}
+    </span>
+  ));
 }

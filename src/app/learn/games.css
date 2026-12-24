@@ -100,13 +100,14 @@
   font-weight: 700;
   line-height: 1.4;
   text-wrap: balance;
-  word-break: keep-all;
 }
 .game-line {
   display: block;
   margin-top: 10px;
   text-wrap: pretty;
-  word-break: keep-all;
+}
+.game-body .phrase {
+  display: inline-block;
 }
 .game-body .arr {
   display: grid;
@@ -151,7 +152,8 @@
     padding: 24px 20px;
   }
   .learn .game-body h3 {
-    font-size: 23px;
+    /* Down to 320px wide, the title still breaks only at its comma. */
+    font-size: min(23px, calc((100vw - 142px) / 9));
   }
 }
 @media (prefers-reduced-motion: reduce) {
