@@ -1,0 +1,162 @@
+/* Games on Resources. The panel, hairline, arrow and light are the page's own;
+   the cover is the only colour. */
+
+/* ---------- the cover: a small stage ---------- */
+.gc {
+  --px: 0px;
+  --py: 0px;
+  /* Everyone stands on one line and scales with the cover's height. */
+  --h: 400px;
+  position: relative;
+  display: block;
+  height: var(--h);
+  overflow: hidden;
+  isolation: isolate;
+  background: #1c1a4a;
+}
+.gc > * {
+  position: absolute;
+}
+.gc img {
+  max-width: none;
+}
+.gc .gc-bg {
+  object-fit: cover;
+  object-position: 50% 100%;
+  scale: 1.05;
+  translate: calc(var(--px) * 0.4) calc(var(--py) * 0.4);
+}
+.gc-girl,
+.gc-boy {
+  bottom: 7%;
+  width: auto;
+  translate: calc(var(--px) * 1.2) var(--py);
+}
+.gc-girl {
+  right: calc(50% + var(--h) * 0.085);
+  height: 80%;
+}
+.gc-boy {
+  left: calc(50% + var(--h) * 0.085);
+  height: 74%;
+}
+/* Their shadows on the snow, moving with them. */
+.gc-ground {
+  bottom: 4.5%;
+  left: calc(50% - var(--h) * 0.6);
+  width: calc(var(--h) * 1.2);
+  height: 6%;
+  background:
+    radial-gradient(closest-side, rgba(20, 16, 58, 0.6), transparent) 15% 0 /
+      36% 100% no-repeat,
+    radial-gradient(closest-side, rgba(20, 16, 58, 0.6), transparent) 88% 0 /
+      38% 100% no-repeat;
+  translate: calc(var(--px) * 1.2) var(--py);
+}
+.gc-piece {
+  bottom: 40%;
+  left: calc(50% - var(--h) * 0.09);
+  width: calc(var(--h) * 0.18);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(255, 205, 96, 0.7));
+  translate: calc(var(--px) * 1.8) calc(var(--py) * 1.6);
+  animation: gc-float 5s ease-in-out infinite alternate;
+}
+@keyframes gc-float {
+  to {
+    transform: translateY(-12px) rotate(6deg);
+  }
+}
+.gc-snow {
+  inset: -220px 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 24px 30px, #fff 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 130px 96px, #fff 0 1.5px, transparent 2.1px),
+    radial-gradient(circle at 78px 170px, #fff 0 0.9px, transparent 1.5px);
+  background-size: 220px 220px;
+  opacity: 0.5;
+  animation: gc-fall 16s linear infinite;
+}
+@keyframes gc-fall {
+  to {
+    transform: translateY(220px);
+  }
+}
+
+/* ---------- the card ---------- */
+.game-lead {
+  display: block;
+}
+.game-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 34px var(--panel-pad) 38px;
+}
+.learn .game-body h3 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.game-line {
+  display: block;
+  margin-top: 10px;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+.game-body .arr {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--mat-button);
+  color: var(--ink);
+}
+.game-body .arr b {
+  grid-area: 1 / 1;
+  display: grid;
+  transition: transform 0.55s var(--ease);
+}
+.game-body .arr b + b {
+  transform: translateX(-260%);
+}
+
+@media (hover: hover) {
+  .game-lead:hover .arr b:first-child {
+    transform: translateX(260%);
+  }
+  .game-lead:hover .arr b + b {
+    transform: none;
+  }
+}
+@media (max-width: 900px) {
+  .gc {
+    --h: 330px;
+  }
+}
+@media (max-width: 760px) {
+  .gc {
+    --h: 256px;
+  }
+  .game-body {
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+  .learn .game-body h3 {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-snow,
+  .gc-piece {
+    animation: none;
+  }
+}
