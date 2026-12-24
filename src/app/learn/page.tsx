@@ -12,6 +12,7 @@ import type { SiteEvent } from "@/lib/types";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { T } from "@/components/t";
 import { Go, LatestBrief, Split } from "./ai-brief/parts";
+import { Games } from "./games";
 import { Typewriter } from "./terminal";
 import "./learn.css";
 
@@ -71,6 +72,8 @@ export default async function LearnPage() {
             }
           />
         )}
+
+        <Games />
 
         <Split
           title={{ zh: "资料包", en: "Kits" }}
