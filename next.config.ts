@@ -33,9 +33,13 @@ const nextConfig: NextConfig = {
       { source: "/login", destination: "/join?mode=login", permanent: false },
     ];
   },
-  // The workshop prompt page is a static file in public/prompt/.
+  // The workshop prompt page is a static file in public/prompt/, and the
+  // Christmas story is a built static site in public/christmas/.
   async rewrites() {
-    return [{ source: "/prompt", destination: "/prompt/index.html" }];
+    return [
+      { source: "/prompt", destination: "/prompt/index.html" },
+      { source: "/christmas", destination: "/christmas/index.html" },
+    ];
   },
 };
 
